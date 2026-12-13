@@ -14,7 +14,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Show toolchain
         run: |
@@ -34,7 +34,7 @@ jobs:
           test -f "build/Mandalina Zili.app/Contents/Resources/AppIcon.icns"
 
       - name: Upload app
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Mandalina-Zili-app
           path: build/Mandalina Zili.app
