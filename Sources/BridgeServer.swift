@@ -27,7 +27,7 @@ final class BridgeServer {
     }
 
     private let store: StatusStore
-    private let queue = DispatchQueue(label: "dev.byako.mandalina.bridge")
+    private let queue = DispatchQueue(label: "com.ardakaano.tangbell.bridge")
     private var listener: NWListener?
     private var currentStatus: Status = .stopped
     var onStatusChange: ((Status) -> Void)?

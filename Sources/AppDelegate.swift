@@ -117,7 +117,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             if working > 0 { parts.append("\(working) çalışıyor") }
             if waiting > 0 { parts.append("\(waiting) onay bekliyor") }
             if errors > 0 { parts.append("\(errors) hata") }
-            button.toolTip = parts.isEmpty ? "Mandalina Zili · aktif oturum yok" : "Mandalina Zili · " + parts.joined(separator: " · ")
+            button.toolTip = parts.isEmpty ? "Tangbell · aktif oturum yok" : "Tangbell · " + parts.joined(separator: " · ")
         }
 
         let menu = NSMenu()
@@ -170,7 +170,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             symbol: settingsModel.soundEnabled ? "speaker.slash" : "speaker.wave.2"
         )
         menu.addItem(.separator())
-        add(menu, "Mandalina Zili'nden çık", action: #selector(quit), key: "q", symbol: "power")
+        add(menu, "Tangbell'den çık", action: #selector(quit), key: "q", symbol: "power")
 
         statusItem.menu = menu
     }
@@ -335,7 +335,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         let focus = UNNotificationAction(identifier: "FOCUS_SESSION", title: "Terminale Git", options: [])
         let openFolder = UNNotificationAction(identifier: "OPEN_FOLDER", title: "Klasörü Göster", options: [])
         let category = UNNotificationCategory(
-            identifier: "MANDALINA_SESSION",
+            identifier: "TANGBELL_SESSION",
             actions: [focus, openFolder],
             intentIdentifiers: [],
             options: []
@@ -413,7 +413,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.messageText = "Bildirimler kapalı"
-        alert.informativeText = "Mandalina Zili oturum bitince haber veremiyor.\n\nSistem Ayarları → Bildirimler → Mandalina Zili bölümünden bildirimlere izin ver."
+        alert.informativeText = "Tangbell oturum bitince haber veremiyor.\n\nSistem Ayarları → Bildirimler → Tangbell bölümünden bildirimlere izin ver."
         alert.addButton(withTitle: "Ayarları Aç")
         alert.addButton(withTitle: "Sonra")
         if alert.runModal() == .alertFirstButtonReturn {
@@ -425,7 +425,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         guard !Preferences.didWelcome else { return }
         Preferences.didWelcome = true
         let content = UNMutableNotificationContent()
-        content.title = "Mandalina Zili hazır"
+        content.title = "Tangbell hazır"
         content.body = "Menü çubuğundaki zil, OpenCode ve Claude Code oturumlarını gösterir."
         content.sound = Preferences.soundEnabled ? .default : nil
         center.add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
@@ -459,7 +459,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
     private func deliverTest() {
         let content = UNMutableNotificationContent()
-        content.title = "Mandalina Zili çalışıyor"
+        content.title = "Tangbell çalışıyor"
         content.body = "OpenCode yanıtı bu şekilde haber verir."
         content.sound = settingsModel.soundEnabled ? .default : nil
         center.add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)) { [weak self] error in
@@ -497,7 +497,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             let content = UNMutableNotificationContent()
             content.title = "\(alert.title ?? alert.project) · \(alert.state.label)"
             content.body = self.bodyText(for: alert)
-            content.categoryIdentifier = "MANDALINA_SESSION"
+            content.categoryIdentifier = "TANGBELL_SESSION"
             content.userInfo = [
                 "path": alert.path ?? "",
                 "project": alert.project,
@@ -564,7 +564,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     private func showNotificationDeniedAlert() {
         presentAlert(
             title: "Bildirim izni kapalı",
-            body: "Sistem Ayarları → Bildirimler → Mandalina Zili bölümünden izin ver."
+            body: "Sistem Ayarları → Bildirimler → Tangbell bölümünden izin ver."
         )
     }
 
@@ -581,7 +581,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         if case .conflict = status {
             presentAlert(
                 title: "Eklenti kurulamadı",
-                body: "\(Integrations.openCodePluginFile.path) konumunda başka bir dosya var. Mandalina Zili bu dosyanın üzerine yazmaz."
+                body: "\(Integrations.openCodePluginFile.path) konumunda başka bir dosya var. Tangbell bu dosyanın üzerine yazmaz."
             )
             return
         }
@@ -641,7 +641,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     private func removeClaudeHooks() {
         guard confirm(
             title: "Claude Code hook'ları kaldırılsın mı?",
-            body: "Yalnızca Mandalina Zili'nin eklediği hook'lar çıkarılır. settings.json önce yedeklenir.",
+            body: "Yalnızca Tangbell'in eklediği hook'lar çıkarılır. settings.json önce yedeklenir.",
             button: "Kaldır"
         ) else { return }
         do {
@@ -680,7 +680,7 @@ final class SettingsWindowController: NSWindowController {
     init(model: SettingsModel) {
         let hosting = NSHostingController(rootView: SettingsView(model: model))
         let window = NSWindow(contentViewController: hosting)
-        window.title = "Mandalina Zili"
+        window.title = "Tangbell"
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
         window.isReleasedWhenClosed = false
         window.center()

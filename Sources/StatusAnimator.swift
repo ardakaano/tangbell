@@ -237,7 +237,7 @@ final class StatusAnimator {
 
         let canvas: CGFloat = 20
         let configuration = NSImage.SymbolConfiguration(pointSize: 14.5, weight: .medium)
-        let base = NSImage(systemSymbolName: symbol, accessibilityDescription: "Mandalina Zili")?
+        let base = NSImage(systemSymbolName: symbol, accessibilityDescription: "Tangbell")?
             .withSymbolConfiguration(configuration)
 
         let rendered = NSImage(size: NSSize(width: canvas, height: canvas), flipped: false) { _ in

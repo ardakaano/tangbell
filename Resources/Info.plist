@@ -5,23 +5,23 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>tr</string>
     <key>CFBundleDisplayName</key>
-    <string>Mandalina Zili</string>
+    <string>Tangbell</string>
     <key>CFBundleExecutable</key>
-    <string>Mandalina</string>
+    <string>Tangbell</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>dev.byako.mandalina.zili</string>
+    <string>com.ardakaano.tangbell</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Mandalina Zili</string>
+    <string>Tangbell</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>2.0.0</string>
+    <string>2.0.1</string>
     <key>CFBundleVersion</key>
-    <string>20</string>
+    <string>21</string>
     <key>LSApplicationCategoryType</key>
     <string>public.app-category.developer-tools</string>
     <key>LSMinimumSystemVersion</key>
@@ -29,7 +29,7 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>Mandalina Zili · yerel menü çubuğu yardımcısı</string>
+    <string>Tangbell · yerel menü çubuğu yardımcısı</string>
     <key>NSAppleEventsUsageDescription</key>
     <string>Bildirime tıkladığında ilgili terminal sekmesini öne getirmek için terminal uygulamasına erişir.</string>
     <key>NSPrincipalClass</key>

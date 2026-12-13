@@ -3,10 +3,10 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="$ROOT/build"
-APP="$BUILD/Mandalina Zili.app"
+APP="$BUILD/Tangbell.app"
 ARCH="$(uname -m)"
 
-echo "Mandalina Zili derleniyor ($ARCH)…"
+echo "Tangbell derleniyor ($ARCH)…"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
@@ -14,16 +14,16 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
   -O \
   -swift-version 5 \
   -target "${ARCH}-apple-macos13.0" \
-  -o "$APP/Contents/MacOS/Mandalina" \
+  -o "$APP/Contents/MacOS/Tangbell" \
   "$ROOT"/Sources/*.swift
 
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
-cp "$ROOT/Resources/mandalina-plugin.js" "$APP/Contents/Resources/mandalina-plugin.js"
+cp "$ROOT/Resources/tangbell-plugin.js" "$APP/Contents/Resources/tangbell-plugin.js"
 
 ICONSET="$BUILD/AppIcon.iconset"
 rm -rf "$ICONSET"
 mkdir -p "$ICONSET"
-/usr/bin/swift "$ROOT/scripts/MakeIcon.swift" "$ICONSET" "$ROOT/Resources/mandalina-logo.png" >/dev/null
+/usr/bin/swift "$ROOT/scripts/MakeIcon.swift" "$ICONSET" "$ROOT/Resources/tangbell-logo.png" >/dev/null
 /usr/bin/iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 rm -rf "$ICONSET"
 

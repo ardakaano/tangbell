@@ -95,7 +95,7 @@ func drawIcon(size: Int, logo: NSImage, to url: URL) throws {
 
 let iconsetPath = CommandLine.arguments.dropFirst().first ?? "AppIcon.iconset"
 let logoPath = CommandLine.arguments.dropFirst(2).first
-    ?? "Resources/mandalina-logo.png"
+    ?? "Resources/tangbell-logo.png"
 let output = URL(fileURLWithPath: iconsetPath)
 guard let logo = NSImage(contentsOfFile: logoPath) else {
     fputs("Logo bulunamadı: \(logoPath)\n", stderr)

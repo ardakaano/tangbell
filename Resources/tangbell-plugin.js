@@ -1,9 +1,9 @@
-// Mandalina Zili OpenCode plugin v2.0.0
+// Tangbell OpenCode plugin v2.0.1
 // Sadece 127.0.0.1:8779 adresine, oturum durumu gönderir. Prompt veya kod göndermez.
 // OpenCode V2 plugin API'si: default export { id, setup(ctx) }.
 
 const ENDPOINT = "http://127.0.0.1:8779/status";
-const PLUGIN_VERSION = "2.0.0";
+const PLUGIN_VERSION = "2.0.1";
 const TYPES = [
   "session.status",
   "session.idle",
@@ -21,7 +21,7 @@ function projectName(directory) {
 }
 
 export default {
-  id: "mandalina-zili",
+  id: "tangbell",
   setup(ctx) {
     const controller = new AbortController();
     const known = new Set();
@@ -123,7 +123,7 @@ export default {
           push(sessionID, state, event?.location?.directory);
         }
       } catch (error) {
-        if (!controller.signal.aborted) console.error("[mandalina-zili]", error);
+        if (!controller.signal.aborted) console.error("[tangbell]", error);
       }
     })();
 

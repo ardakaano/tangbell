@@ -18,8 +18,8 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: Mandalina Zili sürümü
-      placeholder: "Örn. 2.0.0"
+      label: Tangbell sürümü
+      placeholder: "Örn. 2.0.1"
     validations:
       required: true
   - type: input

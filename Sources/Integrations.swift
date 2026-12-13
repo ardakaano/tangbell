@@ -38,9 +38,9 @@ struct IntegrationError: LocalizedError {
 }
 
 enum Integrations {
-    static let pluginVersion = "2.0.0"
+    static let pluginVersion = "2.0.1"
     static let hookURL = "http://127.0.0.1:8779/status"
-    private static let pluginMarker = "// Mandalina Zili OpenCode plugin v"
+    private static let pluginMarker = "// Tangbell OpenCode plugin v"
 
     private static let fileManager = FileManager.default
 
@@ -49,20 +49,17 @@ enum Integrations {
         home.appendingPathComponent(".config/opencode/plugins", isDirectory: true)
     }
     static var openCodePluginDirectory: URL {
-        openCodePluginsDirectory.appendingPathComponent("mandalina-zili", isDirectory: true)
+        openCodePluginsDirectory.appendingPathComponent("tangbell", isDirectory: true)
     }
     static var openCodePluginFile: URL {
         openCodePluginDirectory.appendingPathComponent("index.js")
-    }
-    static var legacyOpenCodePlugin: URL {
-        openCodePluginsDirectory.appendingPathComponent("mandalina-menubar.js")
     }
     static var claudeSettingsFile: URL {
         home.appendingPathComponent(".claude/settings.json")
     }
 
     private static var bundledPlugin: URL? {
-        Bundle.main.url(forResource: "mandalina-plugin", withExtension: "js")
+        Bundle.main.url(forResource: "tangbell-plugin", withExtension: "js")
     }
 
     static func openCodeStatus() -> IntegrationStatus {
@@ -70,7 +67,6 @@ enum Integrations {
             return .error("eklenti kaynağı uygulamada bulunamadı")
         }
         guard fileManager.fileExists(atPath: openCodePluginFile.path) else {
-            if fileManager.fileExists(atPath: legacyOpenCodePlugin.path) { return .outdated }
             return .missing
         }
         guard let existing = try? Data(contentsOf: openCodePluginFile) else {
@@ -91,13 +87,13 @@ enum Integrations {
         if fileManager.fileExists(atPath: openCodePluginFile.path),
            let existing = try? String(contentsOf: openCodePluginFile, encoding: .utf8),
            !existing.contains(pluginMarker) {
-            throw IntegrationError(message: "\(openCodePluginFile.path) konumunda Mandalina Zili'ye ait olmayan bir dosya var. Üzerine yazılmadı.")
+            throw IntegrationError(message: "\(openCodePluginFile.path) konumunda Tangbell'e ait olmayan bir dosya var. Üzerine yazılmadı.")
         }
 
         try data.write(to: openCodePluginFile, options: .atomic)
         let manifest = """
         {
-          "name": "mandalina-zili",
+          "name": "tangbell",
           "version": "\(pluginVersion)",
           "type": "module"
         }
@@ -106,21 +102,12 @@ enum Integrations {
             to: openCodePluginDirectory.appendingPathComponent("package.json"),
             options: .atomic
         )
-        disableLegacyPluginIfNeeded()
     }
 
     static func removeOpenCodePlugin() throws {
         guard fileManager.fileExists(atPath: openCodePluginFile.path) else { return }
         let backup = openCodePluginDirectory.appendingPathComponent("index.js.removed-\(timestamp())")
         try fileManager.moveItem(at: openCodePluginFile, to: backup)
-    }
-
-    private static func disableLegacyPluginIfNeeded() {
-        guard fileManager.fileExists(atPath: legacyOpenCodePlugin.path) else { return }
-        let text = (try? String(contentsOf: legacyOpenCodePlugin, encoding: .utf8)) ?? ""
-        guard text.contains("8779") else { return }
-        let backup = openCodePluginsDirectory.appendingPathComponent("mandalina-menubar.js.disabled-\(timestamp())")
-        try? fileManager.moveItem(at: legacyOpenCodePlugin, to: backup)
     }
 
     static func claudeStatus() -> IntegrationStatus {
@@ -232,7 +219,7 @@ enum Integrations {
     private static func backupClaudeSettings() {
         guard fileManager.fileExists(atPath: claudeSettingsFile.path) else { return }
         let backup = claudeSettingsFile.deletingLastPathComponent()
-            .appendingPathComponent("settings.json.mandalina-\(timestamp())")
+            .appendingPathComponent("settings.json.tangbell-\(timestamp())")
         try? fileManager.copyItem(at: claudeSettingsFile, to: backup)
     }
 

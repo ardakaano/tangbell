@@ -26,16 +26,16 @@ jobs:
         run: ./scripts/build.sh
 
       - name: Verify code signature
-        run: codesign --verify --deep --strict "build/Mandalina Zili.app"
+        run: codesign --verify --deep --strict "build/Tangbell.app"
 
       - name: Verify bridge resources
         run: |
-          test -f "build/Mandalina Zili.app/Contents/Resources/mandalina-plugin.js"
-          test -f "build/Mandalina Zili.app/Contents/Resources/AppIcon.icns"
+          test -f "build/Tangbell.app/Contents/Resources/tangbell-plugin.js"
+          test -f "build/Tangbell.app/Contents/Resources/AppIcon.icns"
 
       - name: Upload app
         uses: actions/upload-artifact@v7
         with:
-          name: Mandalina-Zili-app
-          path: build/Mandalina Zili.app
+          name: Tangbell-app
+          path: build/Tangbell.app
           if-no-files-found: error

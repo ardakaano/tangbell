@@ -74,7 +74,7 @@ private struct IngestResult {
 }
 
 final class StatusStore {
-    static let marker = "mandalina-menu-v1"
+    static let marker = "tangbell-menu-v1"
 
     private let lock = NSLock()
     private var jobs: [String: Job] = [:]
@@ -145,7 +145,7 @@ final class StatusStore {
     }
 
     func snapshotData() -> Data {
-        (try? JSONEncoder().encode(snapshot())) ?? Data(#"{"marker":"mandalina-menu-v1","boot":"","rows":[],"alerts":[]}"#.utf8)
+        (try? JSONEncoder().encode(snapshot())) ?? Data(#"{"marker":"tangbell-menu-v1","boot":"","rows":[],"alerts":[]}"#.utf8)
     }
 
     private func mutate(object: [String: Any]) -> IngestResult {
@@ -250,7 +250,7 @@ final class StatusStore {
                 key: key,
                 project: "Test",
                 title: "Test bildirimi",
-                agent: "Mandalina",
+                agent: "Tangbell",
                 state: state,
                 path: nil
             )

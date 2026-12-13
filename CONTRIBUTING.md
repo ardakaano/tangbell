@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for taking a look at Mandalina Zili. Contributions are welcome in
+Thanks for taking a look at Tangbell. Contributions are welcome in
 Turkish or English.
 
 ## Requirements
@@ -12,24 +12,24 @@ Turkish or English.
 ## Build and test
 
 ```bash
-./scripts/build.sh          # build to build/Mandalina Zili.app
+./scripts/build.sh          # build to build/Tangbell.app
 ./scripts/install.sh        # build and install to /Applications
 ```
 
 Useful checks:
 
 ```bash
-codesign --verify --deep --strict "build/Mandalina Zili.app"
-"build/Mandalina Zili.app/Contents/MacOS/Mandalina" --status
-"build/Mandalina Zili.app/Contents/MacOS/Mandalina" --notification-status
+codesign --verify --deep --strict "build/Tangbell.app"
+"build/Tangbell.app/Contents/MacOS/Tangbell" --status
+"build/Tangbell.app/Contents/MacOS/Tangbell" --notification-status
 curl -s -H "Host: 127.0.0.1:8779" http://127.0.0.1:8779/state
 ```
 
 To exercise terminal focus without clicking the UI:
 
 ```bash
-"build/Mandalina Zili.app/Contents/MacOS/Mandalina" --locate-test "/path/to/project"
-"build/Mandalina Zili.app/Contents/MacOS/Mandalina" --focus-test "/path/to/project"
+"build/Tangbell.app/Contents/MacOS/Tangbell" --locate-test "/path/to/project"
+"build/Tangbell.app/Contents/MacOS/Tangbell" --focus-test "/path/to/project"
 ```
 
 ## Pull request checklist

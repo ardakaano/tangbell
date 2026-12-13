@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="Resources/mandalina-logo.png" width="120" alt="Mandalina Zili logosu">
+  <img src="Resources/tangbell-logo.png" width="120" alt="Tangbell logosu">
 </p>
 
-<h1 align="center">Mandalina Zili</h1>
+<h1 align="center">Tangbell</h1>
 
 <p align="center">
-  <a href="https://github.com/ardakaano/mandalina-zili/actions/workflows/build.yml"><img src="https://github.com/ardakaano/mandalina-zili/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/ardakaano/tangbell/actions/workflows/build.yml"><img src="https://github.com/ardakaano/tangbell/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-black" alt="macOS 13+">
   <img src="https://img.shields.io/badge/Swift-5-orange" alt="Swift 5">
 </p>
 
-> **English:** Mandalina Zili is a native macOS menu bar companion for
+> **English:** Tangbell is a native macOS menu bar companion for
 > [OpenCode](https://opencode.ai) and Claude Code. It shows running, waiting,
 > completed, and failed agent sessions, plays a small bell animation, sends local
 > notifications, and takes you back to the terminal tab that owns a session.
 > It is local-only: the bridge binds to `127.0.0.1` and never sends prompts or
 > code anywhere.
 
-Mandalina Zili, OpenCode ve Claude Code oturumlarını macOS menü çubuğundan izleyen
+Tangbell, OpenCode ve Claude Code oturumlarını macOS menü çubuğundan izleyen
 tamamen yerel bir yardımcı uygulamadır. Menüde oturum başlığı, proje ve durum
 görünür; bildirimler oturum bittiğinde veya onay beklediğinde haber verir.
 
@@ -45,15 +45,15 @@ görünür; bildirimler oturum bittiğinde veya onay beklediğinde haber verir.
 
 ### Hazır uygulama
 
-[Releases](https://github.com/ardakaano/mandalina-zili/releases) sayfasından
-`.dmg` dosyasını indir, aç ve **Mandalina Zili.app**'i Applications klasörüne
+[Releases](https://github.com/ardakaano/tangbell/releases) sayfasından
+`.dmg` dosyasını indir, aç ve **Tangbell.app**'i Applications klasörüne
 sürükle.
 
 Uygulama ad-hoc imzalıdır ve notarize edilmemiştir. macOS Gatekeeper ilk açılışta
 uyarabilir:
 
 - Finder'da uygulamaya sağ tıkla → **Aç**, veya
-- Terminal'de: `xattr -dr com.apple.quarantine "/Applications/Mandalina Zili.app"`
+- Terminal'de: `xattr -dr com.apple.quarantine "/Applications/Tangbell.app"`
 
 Yalnızca kaynağını ve yayınlanan `SHA256SUMS` dosyasını doğruladığın bir sürümü
 çalıştır.
@@ -63,8 +63,8 @@ Yalnızca kaynağını ve yayınlanan `SHA256SUMS` dosyasını doğruladığın 
 Gereksinimler: macOS 13+, Xcode veya Apple Command Line Tools. Python gerekmez.
 
 ```bash
-git clone https://github.com/ardakaano/mandalina-zili.git
-cd mandalina-zili
+git clone https://github.com/ardakaano/tangbell.git
+cd tangbell
 ./scripts/install.sh
 ```
 
@@ -72,7 +72,7 @@ Yalnızca derlemek için:
 
 ```bash
 ./scripts/build.sh
-# çıktı: build/Mandalina Zili.app
+# çıktı: build/Tangbell.app
 ```
 
 ## Bildirim izni
@@ -81,10 +81,10 @@ Yalnızca derlemek için:
 
 1. Menü çubuğundaki zile tıkla.
 2. **Bildirim izni kapalı — Ayarları aç…** satırına tıkla.
-3. Sistem Ayarları → Bildirimler → **Mandalina Zili** bölümünde bildirimlere ve
+3. Sistem Ayarları → Bildirimler → **Tangbell** bölümünde bildirimlere ve
    sese izin ver.
 4. Odak (Focus) modunu ve "Bildirimleri sustur" ayarını kontrol et.
-5. Bildirime tıklayınca terminale gitmesi için macOS "Mandalina Zili, Terminal'i
+5. Bildirime tıklayınca terminale gitmesi için macOS "Tangbell, Terminal'i
    kontrol etmek istiyor" diye sorarsa izin ver. Bu izin yoksa uygulama yine de
    terminali öne getirir; Terminal.app'te tam sekmeyi seçemez.
 
@@ -97,7 +97,7 @@ Bildirim izni olmadan menü çubuğu durumu ve animasyon çalışmaya devam eder
 Yerel eklenti şu konuma kurulur:
 
 ```
-~/.config/opencode/plugins/mandalina-zili/index.js
+~/.config/opencode/plugins/tangbell/index.js
 ```
 
 Eklenti yalnızca oturum durumunu `127.0.0.1:8779` adresine gönderir. Prompt veya
@@ -108,14 +108,14 @@ OpenCode'u yeniden başlat.
 
 `~/.claude/settings.json` içine dört HTTP hook'u eklenir:
 `UserPromptSubmit`, `PermissionRequest`, `Stop`, `StopFailure`. Dosya önce
-otomatik yedeklenir (`settings.json.mandalina-*`), diğer ayarlar korunur.
+otomatik yedeklenir (`settings.json.tangbell-*`), diğer ayarlar korunur.
 
 İki entegrasyonu da **Ayarlar… → Entegrasyonlar** bölümünden kurabilir,
 güncelleyebilir veya kaldırabilirsin. CLI ile:
 
 ```bash
-"/Applications/Mandalina Zili.app/Contents/MacOS/Mandalina" --install-opencode
-"/Applications/Mandalina Zili.app/Contents/MacOS/Mandalina" --install-claude
+"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --install-opencode
+"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --install-claude
 ```
 
 ## Durumlar
@@ -170,18 +170,18 @@ başlat** seç.
 
 **OpenCode oturumu menüde görünmüyor.**
 
-`opencode plugin list` çıktısında `mandalina-zili` görünmeli. Görünmüyorsa
+`opencode plugin list` çıktısında `tangbell` görünmeli. Görünmüyorsa
 eklentiyi Ayarlar'dan yeniden kur ve OpenCode'u yeniden başlat.
 
 **Claude Code durumu gelmiyor.**
 
 `~/.claude/settings.json` içinde dört hook'un da olduğundan emin ol; Claude
-Code'u yeniden başlat. Kurulum yedeği aynı klasörde `settings.json.mandalina-*`
+Code'u yeniden başlat. Kurulum yedeği aynı klasörde `settings.json.tangbell-*`
 adıyla durur.
 
 **Bildirim gelmiyor.**
 
-Sistem Ayarları → Bildirimler → Mandalina Zili. Odak modunu kapat. Test
+Sistem Ayarları → Bildirimler → Tangbell. Odak modunu kapat. Test
 bildirimi gönder.
 
 **Tıklayınca terminale gitmiyor.**
@@ -189,7 +189,7 @@ bildirimi gönder.
 Uygulama oturumun çalıştığı terminal sürecini `ps`/`lsof` ile bulur. Oturum
 başka bir kullanıcıda, SSH içinde veya terminal süreci kapandıysa bulamaz ve
 klasörü gösterir. Terminal.app/iTerm2 için otomasyon izni gerekir: Sistem
-Ayarları → Gizlilik ve Güvenlik → Otomasyon → Mandalina Zili → Terminal.
+Ayarları → Gizlilik ve Güvenlik → Otomasyon → Tangbell → Terminal.
 Toros/Ghostty gibi uygulamalarda yalnızca uygulama öne getirilir; sekme seçimi
 terminalin kendi desteğine bağlıdır.
 
@@ -200,9 +200,9 @@ lisansı belirsiz olduğu için bu depoya dahil edilmez.
 
 ## Kaldırma
 
-1. Menü → **Mandalina Zili'nden çık**.
-2. `/Applications/Mandalina Zili.app` dosyasını sil.
-3. İsteğe bağlı: `~/.config/opencode/plugins/mandalina-zili/` klasörünü sil.
+1. Menü → **Tangbell'den çık**.
+2. `/Applications/Tangbell.app` dosyasını sil.
+3. İsteğe bağlı: `~/.config/opencode/plugins/tangbell/` klasörünü sil.
 4. Claude hook'larını Ayarlar'dan kaldır veya `~/.claude/settings.json` içinden
    `http://127.0.0.1:8779/status` satırlarını temizle.
 5. Giriş öğesini kapattıysan Sistem Ayarları → Genel → Giriş Öğeleri
@@ -223,8 +223,8 @@ Sources/
   Integrations.swift     OpenCode eklentisi ve Claude hook kurulumu
 Resources/
   Info.plist
-  mandalina-logo.png     Mandalina marka logosu (uygulama ikonu)
-  mandalina-plugin.js    OpenCode V2 eklentisi
+  tangbell-logo.png     Tangbell marka logosu (uygulama ikonu)
+  tangbell-plugin.js    OpenCode V2 eklentisi
 scripts/
   build.sh               Derleme + ikon + imza
   install.sh             Derleme + /Applications'a kurulum
@@ -234,12 +234,12 @@ scripts/
 Faydalı komutlar:
 
 ```bash
-"/Applications/Mandalina Zili.app/Contents/MacOS/Mandalina" --status
-"/Applications/Mandalina Zili.app/Contents/MacOS/Mandalina" --notification-status
-"/Applications/Mandalina Zili.app/Contents/MacOS/Mandalina" --install-opencode
-"/Applications/Mandalina Zili.app/Contents/MacOS/Mandalina" --install-claude
-"/Applications/Mandalina Zili.app/Contents/MacOS/Mandalina" --locate-test "/proje/yolu"
-"/Applications/Mandalina Zili.app/Contents/MacOS/Mandalina" --focus-test "/proje/yolu"
+"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --status
+"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --notification-status
+"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --install-opencode
+"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --install-claude
+"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --locate-test "/proje/yolu"
+"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --focus-test "/proje/yolu"
 curl -s -H "Host: 127.0.0.1:8779" http://127.0.0.1:8779/state
 ```
 
@@ -248,7 +248,7 @@ doğrular. Ayrıntılar: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## English
 
-Mandalina Zili is a small, native, local-first macOS menu bar app for OpenCode
+Tangbell is a small, native, local-first macOS menu bar app for OpenCode
 and Claude Code. It listens for local session events, shows the session title and
 state in the menu bar, animates a tangerine bell, and sends macOS notifications
 when an agent finishes, needs approval, or fails. Clicking a menu row or
@@ -264,7 +264,7 @@ ad-hoc signed and not notarized.
 
 Kaynak kod [MIT](LICENSE) lisansı altındadır. © 2026 Arda Kaan Özcan.
 
-Mandalina adı ve logosu marka varlıklarıdır; MIT lisansı ticari marka hakları
+Tangbell adı ve logosu marka varlıklarıdır; MIT lisansı ticari marka hakları
 vermez. Ayrıntılar: [NOTICE](NOTICE).
 
 Bu proje bağımsız bir topluluk aracıdır; OpenCode veya Anthropic ile resmi bir

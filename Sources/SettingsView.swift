@@ -5,7 +5,7 @@ struct SettingsView: View {
     @ObservedObject var model: SettingsModel
 
     private var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.0.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.0.1"
     }
 
     var body: some View {
@@ -32,7 +32,7 @@ struct SettingsView: View {
                 .interpolation(.high)
                 .frame(width: 64, height: 64)
             VStack(alignment: .leading, spacing: 3) {
-                Text("Mandalina Zili")
+                Text("Tangbell")
                     .font(.system(size: 22, weight: .semibold, design: .rounded))
                 Text("OpenCode ve Claude Code oturumlarını menü çubuğundan izler.")
                     .font(.callout)
@@ -101,7 +101,7 @@ struct SettingsView: View {
         Card(title: "Entegrasyonlar") {
             IntegrationRow(
                 title: "OpenCode eklentisi",
-                detail: "~/.config/opencode/plugins/mandalina-zili",
+                detail: "~/.config/opencode/plugins/tangbell",
                 status: model.openCodeStatus,
                 actionTitle: model.openCodeStatus == .outdated ? "Güncelle" : "Kur",
                 removeTitle: "Kaldır",
@@ -141,7 +141,7 @@ struct SettingsView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
-                Text("Mandalina Zili \(version)")
+                Text("Tangbell \(version)")
                 Spacer()
                 Text("macOS 13+")
             }

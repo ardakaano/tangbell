@@ -88,7 +88,7 @@ enum TerminalFocus {
 
     private static func isCandidate(command: String, agent: String) -> Bool {
         let lower = command.lowercased()
-        if lower.contains("grep") || lower.contains("mandalina") { return false }
+        if lower.contains("grep") || lower.contains("tangbell") { return false }
         if agent == "Claude Code" {
             return lower.contains("claude") && !lower.contains("url handler")
         }
@@ -184,7 +184,7 @@ enum TerminalFocus {
         var error: NSDictionary?
         let result = script.executeAndReturnError(&error)
         if let error {
-            NSLog("Mandalina Zili AppleScript: %@", error)
+            NSLog("Tangbell AppleScript: %@", error)
             return false
         }
         return result.booleanValue

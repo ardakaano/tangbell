@@ -13,14 +13,14 @@ Please do **not** open a public issue for a security problem.
 
 Use GitHub's private vulnerability reporting:
 
-https://github.com/ardakaano/mandalina-zili/security/advisories/new
+https://github.com/ardakaano/tangbell/security/advisories/new
 
 Include the app version, macOS version, reproduction steps, and the impact.
 You will get an acknowledgement as soon as possible.
 
 ## Security model
 
-Mandalina Zili is a local-only companion app:
+Tangbell is a local-only companion app:
 
 - The bridge listens only on `127.0.0.1:8779`.
 - It validates the `Host` header and rejects browser requests with an `Origin`.
