@@ -1,0 +1,71 @@
+name: Hata bildirimi
+description: Bir hata veya beklenmeyen davranış bildir
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Teşekkürler. Lütfen token, API anahtarı, prompt ve proje içeriği gibi
+        hassas bilgileri loglardan temizle.
+  - type: input
+    id: macos
+    attributes:
+      label: macOS sürümü
+      placeholder: "Örn. macOS 26.6.2"
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: Mandalina Zili sürümü
+      placeholder: "Örn. 2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: integration
+    attributes:
+      label: OpenCode / Claude Code sürümü
+      placeholder: "Örn. OpenCode 2.4.5 veya Claude Code 2.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: notification-permission
+    attributes:
+      label: Bildirim izni
+      options:
+        - Açık
+        - Kapalı
+        - Emin değilim
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Yeniden üretme adımları
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Beklenen ve gerçek davranış
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: İlgili çıktılar
+      description: "Örn. --status, --notification-status veya /state çıktısı. Hassas verileri temizle."
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Kontrol listesi
+      options:
+        - label: Aynı sorun için açılmış bir issue olmadığını kontrol ettim.
+          required: true
+        - label: Loglardan hassas bilgileri temizledim.
+          required: true

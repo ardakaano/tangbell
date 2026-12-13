@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Build outputs / release assets
+build/
+DerivedData/
+*.dmg
+*.zip
+*.xcuserstate
+
+# Xcode / SwiftPM
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+.swiftpm/
+.build/
+
+# Local prototype (unlicensed, not part of the open-source release)
+original/
+
+# Local environment
+.env
+.env.*
+node_modules/
+
+# Security-sensitive files
+*.p12
+*.mobileprovision

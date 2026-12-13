@@ -1,0 +1,37 @@
+name: Özellik önerisi
+description: Yeni bir özellik veya iyileştirme öner
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Hangi sorunu çözüyor?
+      description: Kullanıcı olarak yaşadığın somut durumu anlat.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Önerdiğin çözüm
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Değerlendirdiğin alternatifler
+    validations:
+      required: false
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Kapsam
+      options:
+        - Menü çubuğu / animasyon
+        - Bildirimler
+        - OpenCode entegrasyonu
+        - Claude Code entegrasyonu
+        - Ayarlar / kurulum
+        - Diğer
+    validations:
+      required: true

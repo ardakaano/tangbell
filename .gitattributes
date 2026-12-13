@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+*.swift text
+*.js text
+*.sh text
+*.md text
+*.yml text
+*.yaml text
+*.plist text
+
+*.png binary
+*.icns binary
