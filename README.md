@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Resources/tangbell-logo.png" width="120" alt="Tangbell logosu">
+  <img src="Resources/tangbell-logo.png" width="120" alt="Tangbell logo">
 </p>
 
 <h1 align="center">Tangbell</h1>
@@ -11,56 +11,58 @@
   <img src="https://img.shields.io/badge/Swift-5-orange" alt="Swift 5">
 </p>
 
-> **English:** Tangbell is a native macOS menu bar companion for
-> [OpenCode](https://opencode.ai) and Claude Code. It shows running, waiting,
-> completed, and failed agent sessions, plays a small bell animation, sends local
-> notifications, and takes you back to the terminal tab that owns a session.
-> It is local-only: the bridge binds to `127.0.0.1` and never sends prompts or
-> code anywhere.
+<p align="center"><a href="README.tr.md">Türkçe</a></p>
 
-Tangbell, OpenCode ve Claude Code oturumlarını macOS menü çubuğundan izleyen
-tamamen yerel bir yardımcı uygulamadır. Menüde oturum başlığı, proje ve durum
-görünür; bildirimler oturum bittiğinde veya onay beklediğinde haber verir.
+Tangbell is a native macOS menu bar companion for
+[OpenCode](https://opencode.ai) and Claude Code. It shows running, waiting,
+completed, and failed agent sessions, rings a small bell in the menu bar, sends
+local notifications, and takes you back to the terminal tab that owns a session.
 
-## Ne yapar?
+It is local-only: the bridge binds to `127.0.0.1:8779`, rejects browser origins,
+and never sends prompts, source code, or credentials anywhere.
 
-- Menü çubuğunda zil simgesi ve aktif oturum sayısı.
-- **Çalışıyor / Onay bekliyor / Yanıt hazır / Hata** durumları.
-- Oturumun kendi başlığını (`session.title`) menüde ve bildirimlerde gösterir.
-- Yanıt hazır olduğunda macOS bildirimi gönderir.
-- Bildirime veya menü satırına tıklayınca oturumun çalıştığı terminale gider:
-  Terminal.app ve iTerm2'de tam sekme, Toros/Ghostty gibi uygulamalarda pencere
-  öne gelir.
-- `⌥` basılı tıklama proje klasörünü Finder'da açar.
-- Çalışırken yavaşça sallanan, onay beklerken daha belirgin çalan, iş bitince
-  kısa bir kutlama yapan ve hatada titreyen zil animasyonu. Hareketi Azalt
-  açıksa animasyon otomatik durur.
-- SwiftUI ayarlar penceresi: bildirim sesi, animasyon, girişte başlatma,
-  entegrasyon kurulumu ve test bildirimi.
+## What it does
 
-> "Yanıt hazır" yalnızca ajanın o turu bitirdiğini söyler; testlerin geçtiği
-> veya işin doğrulandığı anlamına gelmez.
+- Bell icon and active session count in the menu bar.
+- Four states: **Running / Waiting for approval / Reply ready / Error**.
+- Shows the session's own title (`session.title`) in the menu and in
+  notifications. Falls back to the project folder name when the title is empty.
+- Sends a macOS notification when a reply is ready, approval is needed, or a run
+  fails. The notification body also carries the project folder and the agent, so
+  parallel sessions stay distinguishable.
+- Clicking a notification or a menu row focuses the terminal that owns the
+  session: exact tab in Terminal.app and iTerm2, window activation for
+  Toros/Ghostty and similar apps.
+- `⌥`-click a row to reveal the project folder in Finder.
+- Bell animation: slow sway while working, a firmer ring while waiting for
+  approval, a short celebratory swing when a session finishes, and a shake on
+  error. Stops automatically when Reduce Motion is on.
+- SwiftUI settings window: bridge status and restart, notification sound, menu
+  bar animation, launch at login, integration install/remove, and a test
+  notification.
 
-## Kurulum
+> "Reply ready" only means the agent finished its turn. It does not mean tests
+> passed or the work was verified.
 
-### Hazır uygulama
+## Install
 
-[Releases](https://github.com/ardakaano/tangbell/releases) sayfasından
-`.dmg` dosyasını indir, aç ve **Tangbell.app**'i Applications klasörüne
-sürükle.
+### Prebuilt app
 
-Uygulama ad-hoc imzalıdır ve notarize edilmemiştir. macOS Gatekeeper ilk açılışta
-uyarabilir:
+Download the `.dmg` from
+[Releases](https://github.com/ardakaano/tangbell/releases), open it, and drag
+**Tangbell.app** into Applications.
 
-- Finder'da uygulamaya sağ tıkla → **Aç**, veya
-- Terminal'de: `xattr -dr com.apple.quarantine "/Applications/Tangbell.app"`
+The app is ad-hoc signed and not notarized, so Gatekeeper may warn on first
+launch:
 
-Yalnızca kaynağını ve yayınlanan `SHA256SUMS` dosyasını doğruladığın bir sürümü
-çalıştır.
+- Right-click the app in Finder and choose **Open**, or
+- In Terminal: `xattr -dr com.apple.quarantine "/Applications/Tangbell.app"`
 
-### Kaynaktan
+Only run a build whose source and published `SHA256SUMS` you have verified.
 
-Gereksinimler: macOS 13+, Xcode veya Apple Command Line Tools. Python gerekmez.
+### From source
+
+Requirements: macOS 13+, Xcode or Apple Command Line Tools. No Python needed.
 
 ```bash
 git clone https://github.com/ardakaano/tangbell.git
@@ -68,207 +70,187 @@ cd tangbell
 ./scripts/install.sh
 ```
 
-Yalnızca derlemek için:
+Build only:
 
 ```bash
 ./scripts/build.sh
-# çıktı: build/Tangbell.app
+# output: build/Tangbell.app
 ```
 
-## Bildirim izni
+## Notification permission
 
-İlk açılışta macOS bildirim izni ister. İzin reddedildiyse:
+macOS asks for notification permission on first launch. If it was denied:
 
-1. Menü çubuğundaki zile tıkla.
-2. **Bildirim izni kapalı — Ayarları aç…** satırına tıkla.
-3. Sistem Ayarları → Bildirimler → **Tangbell** bölümünde bildirimlere ve
-   sese izin ver.
-4. Odak (Focus) modunu ve "Bildirimleri sustur" ayarını kontrol et.
-5. Bildirime tıklayınca terminale gitmesi için macOS "Tangbell, Terminal'i
-   kontrol etmek istiyor" diye sorarsa izin ver. Bu izin yoksa uygulama yine de
-   terminali öne getirir; Terminal.app'te tam sekmeyi seçemez.
+1. Click the bell in the menu bar.
+2. Click **Notification permission is off - open Settings…**.
+3. System Settings → Notifications → **Tangbell**: allow notifications and sound.
+4. Check Focus mode and "Silence notifications".
+5. For click-to-focus, allow the macOS prompt "Tangbell wants to control
+   Terminal" when it appears. Without it the app still activates the terminal,
+   but cannot select the exact tab in Terminal.app.
 
-Bildirim izni olmadan menü çubuğu durumu ve animasyon çalışmaya devam eder.
+The menu bar state and animation keep working without notification permission.
 
-## Entegrasyonlar
+## Integrations
 
 ### OpenCode V2
 
-Yerel eklenti şu konuma kurulur:
+The local plugin is installed to:
 
 ```
 ~/.config/opencode/plugins/tangbell/index.js
 ```
 
-Eklenti yalnızca oturum durumunu `127.0.0.1:8779` adresine gönderir. Prompt veya
-kod göndermez. Kurulumdan sonra OpenCode dosyayı otomatik yükler; görünmezse
-OpenCode'u yeniden başlat.
+The plugin only reports session state to `127.0.0.1:8779`. It sends no prompts
+and no code. OpenCode loads the file automatically; restart it if the session
+does not appear.
 
 ### Claude Code
 
-`~/.claude/settings.json` içine dört HTTP hook'u eklenir:
-`UserPromptSubmit`, `PermissionRequest`, `Stop`, `StopFailure`. Dosya önce
-otomatik yedeklenir (`settings.json.tangbell-*`), diğer ayarlar korunur.
+Four HTTP hooks are added to `~/.claude/settings.json`: `UserPromptSubmit`,
+`PermissionRequest`, `Stop`, `StopFailure`. The file is backed up first
+(`settings.json.tangbell-*`) and other settings are preserved.
 
-İki entegrasyonu da **Ayarlar… → Entegrasyonlar** bölümünden kurabilir,
-güncelleyebilir veya kaldırabilirsin. CLI ile:
+Both integrations can be installed, updated, or removed from
+**Settings… → Integrations**, or from the CLI:
 
 ```bash
 "/Applications/Tangbell.app/Contents/MacOS/Tangbell" --install-opencode
 "/Applications/Tangbell.app/Contents/MacOS/Tangbell" --install-claude
 ```
 
-## Durumlar
+## States
 
-| Durum | Anlamı |
+| State | Meaning |
 |---|---|
-| Çalışıyor | Ajan yanıt üretiyor veya araç çalıştırıyor. |
-| Onay bekliyor | Bir izin isteği seni bekliyor. |
-| Yanıt hazır | Tur bitti; yanıtı kontrol edebilirsin. |
-| Hata | Oturum hata ile bitti. |
+| Running | The agent is producing a reply or running a tool. |
+| Waiting for approval | A permission request is waiting for you. |
+| Reply ready | The turn finished; you can review the answer. |
+| Error | The session ended with an error. |
 
-Bildirim başlığı **oturum başlığıdır**. Başlık boşsa proje klasörünün adı
-kullanılır. Bildirim gövdesi proje klasörünü ve ajanı ayrıca gösterir; böylece
-aynı anda birden fazla oturum çalışsa bile hangisinin bittiğini ayırt edebilirsin.
+Finished entries drop out of the menu after 30 minutes; running and waiting
+entries after 4 hours. The menu shows at most 8 rows.
 
-Biten kayıtlar 30 dakika, çalışan/onay bekleyen kayıtlar 4 saat sonra menüden
-düşer. Menü en fazla 8 satır gösterir.
+## Privacy and security
 
-## Gizlilik ve güvenlik
+- The bridge listens on `127.0.0.1:8779` only; it is never exposed to the network.
+- `Host` is validated and browser requests carrying an `Origin` are rejected.
+- Body limit is 512 KB, request timeout is 3 seconds.
+- No prompts, code, file contents, or API keys are sent. Only the session id,
+  project name, session title, agent name, state, and project path are used.
+- No database and no outbound network calls. Data never leaves the Mac.
 
-- Köprü yalnızca `127.0.0.1:8779` üzerinde dinler; dış ağa açılmaz.
-- `Host` doğrulanır, `Origin` taşıyan tarayıcı istekleri reddedilir.
-- Gövde sınırı 512 KB, istek zaman aşımı 3 saniyedir.
-- Prompt, kod, dosya içeriği veya API anahtarı gönderilmez. Yalnızca oturum
-  kimliği, proje adı, oturum başlığı, ajan adı, durum ve proje yolu kullanılır.
-- Veritabanı ve dış ağ çağrısı yoktur. Veri bu Mac'ten çıkmaz.
+Details: [SECURITY.md](SECURITY.md).
 
-Ayrıntılar: [SECURITY.md](SECURITY.md).
+## Settings
 
-## Ayarlar
+Menu → **Settings…**:
 
-Menü → **Ayarlar…**:
+- Local bridge status and restart
+- Notification sound
+- Menu bar animation (stops automatically with Reduce Motion)
+- Launch at login (`SMAppService`)
+- Install / update / remove the OpenCode plugin
+- Install / remove the Claude Code hooks
+- Send a test notification
 
-- Yerel köprü durumu ve yeniden başlatma
-- Bildirim sesi
-- Menü çubuğu animasyonu (Hareketi Azalt açıksa otomatik durur)
-- Girişte otomatik başlat (`SMAppService`)
-- OpenCode eklentisi kur / güncelle / kaldır
-- Claude Code hook'ları kur / kaldır
-- Test bildirimi
+## Troubleshooting
 
-## Sorun giderme
-
-**Menüde "Köprü kurulamadı: 8779 portu kullanımda" yazıyor.**
+**The menu says "Bridge could not start: port 8779 is in use".**
 
 ```bash
 lsof -nP -iTCP:8779 -sTCP:LISTEN
 ```
 
-Aynı portu kullanan eski bir örneği kapat veya menüden **Köprüyü yeniden
-başlat** seç.
+Quit the stale instance on that port, or choose **Restart bridge** from the menu.
 
-**OpenCode oturumu menüde görünmüyor.**
+**An OpenCode session does not appear in the menu.**
 
-`opencode plugin list` çıktısında `tangbell` görünmeli. Görünmüyorsa
-eklentiyi Ayarlar'dan yeniden kur ve OpenCode'u yeniden başlat.
+`opencode plugin list` must show `tangbell`. If it does not, reinstall the
+plugin from Settings and restart OpenCode.
 
-**Claude Code durumu gelmiyor.**
+**No Claude Code state arrives.**
 
-`~/.claude/settings.json` içinde dört hook'un da olduğundan emin ol; Claude
-Code'u yeniden başlat. Kurulum yedeği aynı klasörde `settings.json.tangbell-*`
-adıyla durur.
+Check that all four hooks are present in `~/.claude/settings.json`, then restart
+Claude Code. The install backup stays in the same folder as
+`settings.json.tangbell-*`.
 
-**Bildirim gelmiyor.**
+**No notifications.**
 
-Sistem Ayarları → Bildirimler → Tangbell. Odak modunu kapat. Test
-bildirimi gönder.
+System Settings → Notifications → Tangbell. Turn Focus off. Send a test
+notification.
 
-**Tıklayınca terminale gitmiyor.**
+**Clicking does not focus the terminal.**
 
-Uygulama oturumun çalıştığı terminal sürecini `ps`/`lsof` ile bulur. Oturum
-başka bir kullanıcıda, SSH içinde veya terminal süreci kapandıysa bulamaz ve
-klasörü gösterir. Terminal.app/iTerm2 için otomasyon izni gerekir: Sistem
-Ayarları → Gizlilik ve Güvenlik → Otomasyon → Tangbell → Terminal.
-Toros/Ghostty gibi uygulamalarda yalnızca uygulama öne getirilir; sekme seçimi
-terminalin kendi desteğine bağlıdır.
+The app finds the terminal process that owns the session with `ps`/`lsof`. It
+cannot find one when the session runs as another user, inside SSH, or after the
+terminal process exited; in that case it reveals the folder instead.
+Terminal.app and iTerm2 need automation permission: System Settings → Privacy &
+Security → Automation → Tangbell → Terminal. Toros/Ghostty and similar apps are
+only brought to the front; tab selection depends on the terminal's own support.
 
-**Eski Python köprüsü.**
+**Old Python bridge.**
 
-Bu sürüm Python kullanmaz. `original/` klasörü eski prototipin yerel kopyasıdır;
-lisansı belirsiz olduğu için bu depoya dahil edilmez.
+This version uses no Python. `original/` (when present locally) is a copy of the
+old prototype and is not part of this repository because its license is unclear.
 
-## Kaldırma
+## Uninstall
 
-1. Menü → **Tangbell'den çık**.
-2. `/Applications/Tangbell.app` dosyasını sil.
-3. İsteğe bağlı: `~/.config/opencode/plugins/tangbell/` klasörünü sil.
-4. Claude hook'larını Ayarlar'dan kaldır veya `~/.claude/settings.json` içinden
-   `http://127.0.0.1:8779/status` satırlarını temizle.
-5. Giriş öğesini kapattıysan Sistem Ayarları → Genel → Giriş Öğeleri
-   bölümünden kaldır.
+1. Menu → **Quit Tangbell**.
+2. Delete `/Applications/Tangbell.app`.
+3. Optional: delete `~/.config/opencode/plugins/tangbell/`.
+4. Remove the Claude hooks from Settings, or delete the
+   `http://127.0.0.1:8779/status` entries from `~/.claude/settings.json`.
+5. If you enabled launch at login, remove it in System Settings → General →
+   Login Items.
 
-## Geliştirme
+## Development
 
 ```
 Sources/
-  main.swift             Uygulama girişi ve CLI yardımcıları
-  AppDelegate.swift      Menü, bildirimler, ayarlar, entegrasyonlar
-  BridgeServer.swift     127.0.0.1:8779 üzerinde hafif HTTP sunucusu
-  StatusStore.swift      Oturum durumları, sıralama, bildirim kuyruğu
-  StatusAnimator.swift   Menü çubuğu zil animasyonu
-  SettingsModel.swift    Tercihler ve giriş öğesi
-  SettingsView.swift     SwiftUI ayarlar penceresi
-  TerminalFocus.swift    Oturumun terminal sekmesini bulma ve öne getirme
-  Integrations.swift     OpenCode eklentisi ve Claude hook kurulumu
+  main.swift             App entry point and CLI helpers
+  AppDelegate.swift      Menu, notifications, settings, integrations
+  BridgeServer.swift     Lightweight HTTP server on 127.0.0.1:8779
+  StatusStore.swift      Session states, ordering, notification queue
+  StatusAnimator.swift   Menu bar bell animation
+  SettingsModel.swift    Preferences and login item
+  SettingsView.swift     SwiftUI settings window
+  TerminalFocus.swift    Find and focus the session's terminal tab
+  Integrations.swift     OpenCode plugin and Claude hook installation
 Resources/
   Info.plist
-  tangbell-logo.png     Tangbell marka logosu (uygulama ikonu)
-  tangbell-plugin.js    OpenCode V2 eklentisi
+  tangbell-logo.png      Tangbell brand logo (app icon)
+  tangbell-plugin.js     OpenCode V2 plugin
 scripts/
-  build.sh               Derleme + ikon + imza
-  install.sh             Derleme + /Applications'a kurulum
-  MakeIcon.swift         .icns üretimi
+  build.sh               Build + icon + sign
+  install.sh             Build + install into /Applications
+  MakeIcon.swift         .icns generation
 ```
 
-Faydalı komutlar:
+Useful commands:
 
 ```bash
 "/Applications/Tangbell.app/Contents/MacOS/Tangbell" --status
 "/Applications/Tangbell.app/Contents/MacOS/Tangbell" --notification-status
 "/Applications/Tangbell.app/Contents/MacOS/Tangbell" --install-opencode
 "/Applications/Tangbell.app/Contents/MacOS/Tangbell" --install-claude
-"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --locate-test "/proje/yolu"
-"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --focus-test "/proje/yolu"
+"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --locate-test "/path/to/project"
+"/Applications/Tangbell.app/Contents/MacOS/Tangbell" --focus-test "/path/to/project"
 curl -s -H "Host: 127.0.0.1:8779" http://127.0.0.1:8779/state
 ```
 
-CI, her push ve pull request'te uygulamayı macOS üzerinde derler ve imzayı
-doğrular. Ayrıntılar: [CONTRIBUTING.md](CONTRIBUTING.md).
+CI builds the app on macOS and verifies the signature on every push and pull
+request. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## English
+## License
 
-Tangbell is a small, native, local-first macOS menu bar app for OpenCode
-and Claude Code. It listens for local session events, shows the session title and
-state in the menu bar, animates a tangerine bell, and sends macOS notifications
-when an agent finishes, needs approval, or fails. Clicking a menu row or
-notification focuses the terminal that owns the session; Option-click reveals
-the project folder. The local bridge binds to `127.0.0.1:8779`, rejects browser
-origins, and never sends prompts, source code, or credentials anywhere.
+Source code is [MIT](LICENSE) licensed. © 2026 Arda Kaan Özcan.
 
-Requirements: macOS 13+, Xcode or Command Line Tools. Build with
-`./scripts/build.sh` or install with `./scripts/install.sh`. The app is
-ad-hoc signed and not notarized.
+The Tangbell name and logo are brand assets; the MIT license grants no trademark
+rights. Details: [NOTICE](NOTICE).
 
-## Lisans
+This is an independent community tool and is not affiliated with OpenCode or
+Anthropic.
 
-Kaynak kod [MIT](LICENSE) lisansı altındadır. © 2026 Arda Kaan Özcan.
-
-Tangbell adı ve logosu marka varlıklarıdır; MIT lisansı ticari marka hakları
-vermez. Ayrıntılar: [NOTICE](NOTICE).
-
-Bu proje bağımsız bir topluluk aracıdır; OpenCode veya Anthropic ile resmi bir
-bağlantısı yoktur.
-
-Katkılar için [CONTRIBUTING.md](CONTRIBUTING.md), güvenlik bildirimleri için
+Contributions: [CONTRIBUTING.md](CONTRIBUTING.md). Security reports:
 [SECURITY.md](SECURITY.md).

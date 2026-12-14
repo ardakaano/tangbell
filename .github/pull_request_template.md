@@ -1,14 +1,14 @@
-## Özet
+## Summary
 
-<!-- Ne değişiyor ve neden? -->
+<!-- What changes and why? -->
 
 ## Test
 
-- [ ] `./scripts/build.sh` başarılı
-- [ ] `codesign --verify --deep --strict "build/Tangbell.app"` başarılı
-- [ ] Menü / bildirim / ayar akışı macOS 13+ üzerinde test edildi
-- [ ] Hassas veri, build çıktısı veya kişisel yol commit edilmedi
+- [ ] `./scripts/build.sh` succeeds
+- [ ] `codesign --verify --deep --strict "build/Tangbell.app"` succeeds
+- [ ] Menu / notification / settings flow tested on macOS 13+
+- [ ] No secrets, build output, or personal paths committed
 
-## Ekran görüntüsü / not
+## Screenshot / notes
 
-<!-- Varsa ekle. -->
+<!-- Add if relevant. -->
