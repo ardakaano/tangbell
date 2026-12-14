@@ -5,10 +5,10 @@ enum JobState: String, Codable, CaseIterable {
 
     var label: String {
         switch self {
-        case .busy: return "Çalışıyor"
-        case .wait: return "Onay bekliyor"
-        case .error: return "Hata"
-        case .done: return "Yanıt hazır"
+        case .busy: return L("Running")
+        case .wait: return L("Waiting for approval")
+        case .error: return L("Error")
+        case .done: return L("Reply ready")
         }
     }
 

@@ -33,6 +33,14 @@ jobs:
           test -f "build/Tangbell.app/Contents/Resources/tangbell-plugin.js"
           test -f "build/Tangbell.app/Contents/Resources/AppIcon.icns"
 
+      - name: Verify localization
+        run: |
+          plutil -lint Resources/Info.plist
+          plutil -lint Resources/tr.lproj/Localizable.strings
+          plutil -lint Resources/tr.lproj/InfoPlist.strings
+          test -f "build/Tangbell.app/Contents/Resources/tr.lproj/Localizable.strings"
+          test -f "build/Tangbell.app/Contents/Resources/tr.lproj/InfoPlist.strings"
+
       - name: Upload app
         uses: actions/upload-artifact@v7
         with:

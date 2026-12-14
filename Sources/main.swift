@@ -34,15 +34,15 @@ if arguments.contains("--status") {
 
 if arguments.contains("--notification-status") {
     let center = UNUserNotificationCenter.current()
-    var label = "bilinmiyor"
+    var label = "unknown"
     var finished = false
     center.getNotificationSettings { settings in
         switch settings.authorizationStatus {
-        case .notDetermined: label = "izin sorulmadı"
-        case .denied: label = "reddedildi"
-        case .authorized: label = "açık"
-        case .provisional: label = "geçici"
-        @unknown default: label = "bilinmiyor"
+        case .notDetermined: label = "not asked yet"
+        case .denied: label = "denied"
+        case .authorized: label = "allowed"
+        case .provisional: label = "provisional"
+        @unknown default: label = "unknown"
         }
         finished = true
     }

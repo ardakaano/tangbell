@@ -3,7 +3,12 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDevelopmentRegion</key>
-    <string>tr</string>
+    <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>tr</string>
+    </array>
     <key>CFBundleDisplayName</key>
     <string>Tangbell</string>
     <key>CFBundleExecutable</key>
@@ -29,9 +34,9 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>Tangbell · yerel menü çubuğu yardımcısı</string>
+    <string>Tangbell · local menu bar companion</string>
     <key>NSAppleEventsUsageDescription</key>
-    <string>Bildirime tıkladığında ilgili terminal sekmesini öne getirmek için terminal uygulamasına erişir.</string>
+    <string>Uses the terminal app to bring the session's tab to the front when you click a notification.</string>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
 </dict>

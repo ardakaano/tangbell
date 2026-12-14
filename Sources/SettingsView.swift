@@ -34,10 +34,10 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Tangbell")
                     .font(.system(size: 22, weight: .semibold, design: .rounded))
-                Text("OpenCode ve Claude Code oturumlarını menü çubuğundan izler.")
+                Text(L("Tracks OpenCode and Claude Code sessions from the menu bar."))
                     .font(.callout)
                     .foregroundStyle(.secondary)
-                Text("Sürüm \(version) · yerel yardımcı")
+                Text(String(format: L("Version %@ · local helper"), version))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
@@ -53,7 +53,7 @@ struct SettingsView: View {
                     .frame(width: 9, height: 9)
                     .padding(.top, 5)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(model.bridgeOK ? "Yerel köprü çalışıyor" : "Yerel köprü bağlı değil")
+                    Text(model.bridgeOK ? L("Local bridge is running") : L("Local bridge is not connected"))
                         .font(.system(size: 13, weight: .medium))
                     Text(model.bridgeSummary)
                         .font(.caption)
@@ -61,7 +61,7 @@ struct SettingsView: View {
                         .textSelection(.enabled)
                 }
                 Spacer()
-                Button("Yeniden başlat") { model.onRestartBridge?() }
+                Button(L("Restart")) { model.onRestartBridge?() }
                     .controlSize(.small)
             }
             Text("\(model.sessionCount) oturum izleniyor · \(model.waitingCount) onay bekliyor")
@@ -74,24 +74,24 @@ struct SettingsView: View {
         Card(title: "Genel") {
             Toggle("Bildirim sesi", isOn: $model.soundEnabled)
                 .toggleStyle(.switch)
-            Toggle("Menü çubuğunda animasyon", isOn: $model.iconAnimationEnabled)
+            Toggle(L("Menu bar animation"), isOn: $model.iconAnimationEnabled)
                 .toggleStyle(.switch)
-            Toggle("Girişte otomatik başlat", isOn: $model.launchAtLogin)
+            Toggle(L("Launch at login"), isOn: $model.launchAtLogin)
                 .toggleStyle(.switch)
             if let launchError = model.launchError {
-                Text("Giriş öğesi ayarlanamadı: \(launchError)")
+                Text(String(format: L("Could not set the login item: %@"), launchError))
                     .font(.caption)
                     .foregroundStyle(.red)
             }
             if model.notificationsDenied {
-                Text("Bildirim izni kapalı. macOS bildirimleri görünmez; aşağıdaki ayarlardan izin verebilirsin.")
+                Text(L("Notification permission is off. macOS notifications stay hidden; allow them in the settings below."))
                     .font(.caption)
                     .foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
             }
             HStack(spacing: 10) {
-                Button("Test bildirimi gönder") { model.onTestNotification?() }
-                Button("Bildirim ayarları…") { model.onOpenNotificationSettings?() }
+                Button(L("Send test notification")) { model.onTestNotification?() }
+                Button(L("Notification settings…")) { model.onOpenNotificationSettings?() }
             }
             .padding(.top, 2)
         }
@@ -103,18 +103,18 @@ struct SettingsView: View {
                 title: "OpenCode eklentisi",
                 detail: "~/.config/opencode/plugins/tangbell",
                 status: model.openCodeStatus,
-                actionTitle: model.openCodeStatus == .outdated ? "Güncelle" : "Kur",
-                removeTitle: "Kaldır",
+                actionTitle: model.openCodeStatus == .outdated ? L("Update") : L("Install"),
+                removeTitle: L("Remove"),
                 install: { model.onInstallOpenCode?() },
                 remove: { model.onRemoveOpenCode?() }
             )
             Divider()
             IntegrationRow(
-                title: "Claude Code hook'ları",
+                title: L("Claude Code hooks"),
                 detail: "~/.claude/settings.json · otomatik yedeklenir",
                 status: model.claudeStatus,
-                actionTitle: "Kur",
-                removeTitle: "Kaldır",
+                actionTitle: L("Install"),
+                removeTitle: L("Remove"),
                 install: { model.onInstallClaude?() },
                 remove: { model.onRemoveClaude?() }
             )
@@ -136,7 +136,7 @@ struct SettingsView: View {
     private var footer: some View {
         VStack(alignment: .leading, spacing: 6) {
             Divider()
-            Text("Yalnızca 127.0.0.1:8779 üzerinde çalışır. Prompt, kod veya dosya içeriği gönderilmez; veri bu Mac'ten çıkmaz.")
+            Text(L("Runs on 127.0.0.1:8779 only. No prompts, code, or file contents are sent; data never leaves this Mac."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
