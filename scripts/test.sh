@@ -43,8 +43,10 @@ echo "$STATUS_OUT" | grep -q "OpenCode" && ok "--status reports OpenCode" || fai
 echo "$STATUS_OUT" | grep -q "Claude Code" && ok "--status reports Claude Code" || fail "--status: $STATUS_OUT"
 
 mkdir -p "$TMP/project"
-"$BIN" --locate-test "$TMP/project" >/dev/null 2>&1
-check_code "--locate-test exits 0" 0 "$?"
+# No session runs from this temp path, so the helper must report "not found"
+# with exit code 2 instead of guessing a terminal.
+"$BIN" --locate-test "$TMP/project" >"$TMP/locate.out" 2>&1
+check_code "--locate-test exits 2 when no terminal owns the path" 2 "$?"
 
 echo "# bridge startup"
 "$BIN" >"$TMP/app.log" 2>&1 &
@@ -94,27 +96,47 @@ head -c 600000 /dev/zero | tr '\0' 'a' > "$TMP/big"
 check_code "oversized body is 400" 400 \
   "$(request POST /status -H "Host: $HOST" -H 'Content-Type: application/json' --data-binary @"$TMP/big")"
 
+# rows_json <python expression over the parsed rows list, called `rows`>
+rows_json() {
+  python3 - "$TMP/state.json" "$1" <<'PY'
+import json, sys
+state = json.load(open(sys.argv[1]))
+rows = state.get("rows") or []
+sys.exit(0 if eval(sys.argv[2], {"rows": rows, "any": any, "len": len}) else 1)
+PY
+}
+
 echo "# accept a session and read it back"
 check_code "valid session is accepted" 200 \
   "$(request POST /status -H "Host: $HOST" -H 'Content-Type: application/json' \
      -d '{"id":"test-1","project":"Tangbell Test","title":"Bridge contract test","agent":"opencode","state":"done","path":"/tmp"}')"
 check_code "GET /state after ingest" 200 "$(request GET /state -H "Host: $HOST")"
-grep -q 'Bridge contract test' "$TMP/body" && ok "session appears in /state" || fail "session missing from /state"
-grep -q 'Tangbell Test' "$TMP/body" && ok "project appears in /state" || fail "project missing from /state"
+cp "$TMP/body" "$TMP/state.json"
+rows_json 'any(r.get("title") == "Bridge contract test" for r in rows)' \
+  && ok "session appears in rows" || fail "session missing from rows: $(head -c 300 "$TMP/state.json")"
+rows_json 'any(r.get("project") == "Tangbell Test" for r in rows)' \
+  && ok "project appears in rows" || fail "project missing from rows"
+rows_json 'any(r.get("state") == "done" for r in rows)' \
+  && ok "state is reported as done" || fail "state not reported"
 check_code "re-sending the same state is accepted" 200 \
   "$(request POST /status -H "Host: $HOST" -H 'Content-Type: application/json' \
      -d '{"id":"test-1","project":"Tangbell Test","title":"Bridge contract test","agent":"opencode","state":"done","path":"/tmp"}')"
 check_code "closing the session is accepted" 200 \
   "$(request POST /status -H "Host: $HOST" -H 'Content-Type: application/json' -d '{"id":"test-1","state":"closed"}')"
 request GET /state -H "Host: $HOST" >/dev/null
-grep -q 'Bridge contract test' "$TMP/body" && fail "closed session still listed" || ok "closed session is gone from /state"
+cp "$TMP/body" "$TMP/state.json"
+# Alerts keep a short history on purpose, so only the live rows must be empty.
+rows_json 'not any(r.get("title") == "Bridge contract test" for r in rows)' \
+  && ok "closed session is gone from rows" || fail "closed session still in rows: $(head -c 300 "$TMP/state.json")"
 
 echo "# Claude Code hook payload"
 check_code "Stop hook is accepted" 200 \
   "$(request POST /status -H "Host: $HOST" -H 'Content-Type: application/json' \
      -d '{"hook_event_name":"Stop","session_id":"abc123","cwd":"/tmp/tangbell-test"}')"
 request GET /state -H "Host: $HOST" >/dev/null
-grep -q 'tangbell-test' "$TMP/body" && ok "hook session appears with its folder" || fail "hook session missing"
+cp "$TMP/body" "$TMP/state.json"
+rows_json 'any(r.get("project") == "tangbell-test" for r in rows)' \
+  && ok "hook session appears with its folder" || fail "hook session missing: $(head -c 300 "$TMP/state.json")"
 
 echo
 echo "passed: $PASS  failed: $FAIL"
