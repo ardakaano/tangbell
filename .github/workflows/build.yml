@@ -33,6 +33,9 @@ jobs:
           test -f "build/Tangbell.app/Contents/Resources/tangbell-plugin.js"
           test -f "build/Tangbell.app/Contents/Resources/AppIcon.icns"
 
+      - name: Bridge integration tests
+        run: ./scripts/test.sh
+
       - name: Upload app
         uses: actions/upload-artifact@v7
         with:
