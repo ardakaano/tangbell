@@ -131,7 +131,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         if snapshot.rows.isEmpty {
             let title: String
             if bridgeStatus.isRunning {
-                title = "Aktif oturum yok"
+                title = L("No active sessions")
             } else {
                 title = bridgeStatus.summary
             }
@@ -159,9 +159,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         }
         let pluginStatus = Integrations.openCodeStatus()
         if pluginStatus.needsAction {
-            add(menu, "OpenCode eklentisini kur…", action: #selector(installOpenCodeFromMenu), symbol: "puzzlepiece.extension")
+            add(menu, L("Install the OpenCode plugin…"), action: #selector(installOpenCodeFromMenu), symbol: "puzzlepiece.extension")
         }
-        add(menu, "Ayarlar…", action: #selector(openSettings), key: ",", symbol: "gearshape")
+        add(menu, L("Settings…"), action: #selector(openSettings), key: ",", symbol: "gearshape")
         menu.addItem(.separator())
         add(
             menu,
@@ -181,7 +181,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         if working > waiting { parts.append(String(format: L("%d running"), working - waiting)) }
         if errors > 0 { parts.append("\(errors) hata") }
         if done > 0 { parts.append(String(format: L("%d ready"), done)) }
-        return parts.isEmpty ? "Oturumlar" : parts.joined(separator: " · ")
+        return parts.isEmpty ? L("Sessions") : parts.joined(separator: " · ")
     }
 
     private func rowLabel(_ row: SnapshotRow) -> String {
@@ -359,7 +359,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
                     UserDefaults.standard.set(true, forKey: "didShowNotificationPrimer")
                     NSApp.activate(ignoringOtherApps: true)
                     let alert = NSAlert()
-                    alert.messageText = "Bildirimlere izin ver?"
+                    alert.messageText = L("Allow notifications?")
                     alert.informativeText = L("The bell will tell you when an OpenCode or Claude Code session finishes. macOS asks once; without permission the menu bar state keeps working.")
                     alert.addButton(withTitle: L("Allow"))
                     alert.addButton(withTitle: L("Not Now"))

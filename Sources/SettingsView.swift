@@ -72,7 +72,7 @@ struct SettingsView: View {
 
     private var generalCard: some View {
         Card(title: "Genel") {
-            Toggle("Bildirim sesi", isOn: $model.soundEnabled)
+            Toggle(L("Notification sound"), isOn: $model.soundEnabled)
                 .toggleStyle(.switch)
             Toggle(L("Menu bar animation"), isOn: $model.iconAnimationEnabled)
                 .toggleStyle(.switch)
@@ -100,7 +100,7 @@ struct SettingsView: View {
     private var integrationCard: some View {
         Card(title: "Entegrasyonlar") {
             IntegrationRow(
-                title: "OpenCode eklentisi",
+                title: L("OpenCode plugin"),
                 detail: "~/.config/opencode/plugins/tangbell",
                 status: model.openCodeStatus,
                 actionTitle: model.openCodeStatus == .outdated ? L("Update") : L("Install"),

@@ -7,10 +7,10 @@ let arguments = CommandLine.arguments
 if arguments.contains("--install-opencode") {
     do {
         try Integrations.installOpenCodePlugin()
-        print("OpenCode eklentisi kuruldu: \(Integrations.openCodePluginFile.path)")
+        print("OpenCode plugin installed: \(Integrations.openCodePluginFile.path)")
         exit(0)
     } catch {
-        fputs("OpenCode eklentisi kurulamadı: \(error.localizedDescription)\n", stderr)
+        fputs("OpenCode plugin could not be installed: \(error.localizedDescription)\n", stderr)
         exit(1)
     }
 }
@@ -18,10 +18,10 @@ if arguments.contains("--install-opencode") {
 if arguments.contains("--install-claude") {
     do {
         try Integrations.installClaudeHooks()
-        print("Claude Code hook'ları kuruldu: \(Integrations.claudeSettingsFile.path)")
+        print("Claude Code hooks installed: \(Integrations.claudeSettingsFile.path)")
         exit(0)
     } catch {
-        fputs("Claude Code hook'ları kurulamadı: \(error.localizedDescription)\n", stderr)
+        fputs("Claude Code hooks could not be installed: \(error.localizedDescription)\n", stderr)
         exit(1)
     }
 }
@@ -50,7 +50,7 @@ if arguments.contains("--notification-status") {
     while !finished && Date() < deadline {
         RunLoop.current.run(mode: .default, before: Date().addingTimeInterval(0.05))
     }
-    print("Bildirim izni: \(label)")
+    print("Notification permission: \(label)")
     exit(0)
 }
 
@@ -60,14 +60,14 @@ if let index = arguments.firstIndex(of: "--locate-test"), arguments.indices.cont
         print("tty=\(target.tty) app=\(target.application.localizedName ?? target.application.bundleIdentifier ?? "?")")
         exit(0)
     }
-    print("terminal bulunamadı")
+    print("terminal not found")
     exit(2)
 }
 
 if let index = arguments.firstIndex(of: "--focus-test"), arguments.indices.contains(index + 1) {
     let path = arguments[index + 1]
     guard let target = TerminalFocus.locate(path: path, agent: "OpenCode") else {
-        print("terminal bulunamadı")
+        print("terminal not found")
         exit(2)
     }
     print("tty=\(target.tty) app=\(target.application.localizedName ?? target.application.bundleIdentifier ?? "?")")

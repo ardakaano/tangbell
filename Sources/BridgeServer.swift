@@ -234,7 +234,7 @@ private final class HTTPConnection {
     private func handleGet(_ head: RequestHead) {
         guard validate(head) else { return }
         guard head.path == "/state" else {
-            respond(status: "404 Not Found", error: "bilinmeyen yol")
+            respond(status: "404 Not Found", error: "unknown path")
             return
         }
         sendJSON(status: "200 OK", body: store.snapshotData())
@@ -243,7 +243,7 @@ private final class HTTPConnection {
     private func handlePost(_ head: RequestHead, body: Data) {
         guard validate(head) else { return }
         guard head.path == "/status" else {
-            respond(status: "404 Not Found", error: "bilinmeyen yol")
+            respond(status: "404 Not Found", error: "unknown path")
             return
         }
         let contentType = (head.headers["content-type"] ?? "").split(separator: ";").first?

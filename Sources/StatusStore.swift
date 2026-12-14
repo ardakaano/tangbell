@@ -186,7 +186,7 @@ final class StatusStore {
 
         let job = Job(
             id: parsed.key,
-            project: clean(parsed.project, fallback: "Proje"),
+            project: clean(parsed.project, fallback: L("Project")),
             title: title,
             agent: parsed.agent,
             state: state,
@@ -249,14 +249,14 @@ final class StatusStore {
             return Parsed(
                 key: key,
                 project: "Test",
-                title: "Test bildirimi",
+                title: L("Test notification"),
                 agent: "Tangbell",
                 state: state,
                 path: nil
             )
         }
         guard JobState(rawValue: state) != nil || state == "closed" else { return nil }
-        let project = (object["project"] as? String) ?? "Proje"
+        let project = (object["project"] as? String) ?? L("Project")
         let title = object["title"] as? String
         let agent = (object["agent"] as? String) ?? "OpenCode"
         let path = object["path"] as? String
