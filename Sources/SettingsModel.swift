@@ -70,7 +70,7 @@ final class SettingsModel: ObservableObject {
         }
     }
 
-    @Published var bridgeSummary = "Köprü başlatılıyor…"
+    @Published var bridgeSummary = L("Bridge starting…")
     @Published var bridgeOK = false
     @Published var sessionCount = 0
     @Published var waitingCount = 0

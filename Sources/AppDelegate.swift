@@ -114,7 +114,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             button.font = NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .semibold)
             button.title = attention > 0 ? " \(attention)" : ""
             var parts: [String] = []
-            if working > 0 { parts.append("\(working) çalışıyor") }
+            if working > 0 { parts.append(String(format: L("%d running"), working)) }
             if waiting > 0 { parts.append("\(waiting) onay bekliyor") }
             if errors > 0 { parts.append("\(errors) hata") }
             button.toolTip = parts.isEmpty ? "Tangbell · aktif oturum yok" : "Tangbell · " + parts.joined(separator: " · ")
@@ -131,7 +131,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         if snapshot.rows.isEmpty {
             let title: String
             if bridgeStatus.isRunning {
-                title = "Aktif oturum yok"
+                title = L("No active sessions")
             } else {
                 title = bridgeStatus.summary
             }
@@ -146,31 +146,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             menu.addItem(.separator())
             add(
                 menu,
-                "Bildirim izni kapalı — Ayarları aç…",
+                L("Notification permission is off - open Settings…"),
                 action: #selector(openNotificationSettingsFromMenu),
                 symbol: "exclamationmark.triangle"
             )
         }
 
         menu.addItem(.separator())
-        add(menu, "Test bildirimi gönder", action: #selector(testNotification), symbol: "bell.badge")
+        add(menu, L("Send test notification"), action: #selector(testNotification), symbol: "bell.badge")
         if !bridgeStatus.isRunning {
-            add(menu, "Köprüyü yeniden başlat", action: #selector(restartBridge), symbol: "arrow.clockwise")
+            add(menu, L("Restart bridge"), action: #selector(restartBridge), symbol: "arrow.clockwise")
         }
         let pluginStatus = Integrations.openCodeStatus()
         if pluginStatus.needsAction {
-            add(menu, "OpenCode eklentisini kur…", action: #selector(installOpenCodeFromMenu), symbol: "puzzlepiece.extension")
+            add(menu, L("Install the OpenCode plugin…"), action: #selector(installOpenCodeFromMenu), symbol: "puzzlepiece.extension")
         }
-        add(menu, "Ayarlar…", action: #selector(openSettings), key: ",", symbol: "gearshape")
+        add(menu, L("Settings…"), action: #selector(openSettings), key: ",", symbol: "gearshape")
         menu.addItem(.separator())
         add(
             menu,
-            settingsModel.soundEnabled ? "Sesi kapat" : "Sesi aç",
+            settingsModel.soundEnabled ? L("Turn sound off") : L("Turn sound on"),
             action: #selector(toggleSound),
             symbol: settingsModel.soundEnabled ? "speaker.slash" : "speaker.wave.2"
         )
         menu.addItem(.separator())
-        add(menu, "Tangbell'den çık", action: #selector(quit), key: "q", symbol: "power")
+        add(menu, L("Quit Tangbell"), action: #selector(quit), key: "q", symbol: "power")
 
         statusItem.menu = menu
     }
@@ -178,10 +178,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     private func summaryText(working: Int, waiting: Int, done: Int, errors: Int) -> String {
         var parts: [String] = []
         if waiting > 0 { parts.append("\(waiting) onay bekliyor") }
-        if working > waiting { parts.append("\(working - waiting) çalışıyor") }
+        if working > waiting { parts.append(String(format: L("%d running"), working - waiting)) }
         if errors > 0 { parts.append("\(errors) hata") }
-        if done > 0 { parts.append("\(done) hazır") }
-        return parts.isEmpty ? "Oturumlar" : parts.joined(separator: " · ")
+        if done > 0 { parts.append(String(format: L("%d ready"), done)) }
+        return parts.isEmpty ? L("Sessions") : parts.joined(separator: " · ")
     }
 
     private func rowLabel(_ row: SnapshotRow) -> String {
@@ -197,7 +197,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         item.target = self
         item.tag = index
         item.isEnabled = row.path != nil
-        item.toolTip = "Tıkla: terminale git · ⌥ tıkla: klasörü göster\n\(row.project) · \(row.agent) · \(state.label)\(row.path.map { "\n\($0)" } ?? "")"
+        item.toolTip = String(format: L("Click: focus terminal · ⌥ click: reveal folder\n%@ · %@ · %@%@"), row.project, row.agent, state.label, row.path.map { "\n\($0)" } ?? "")
 
         let dotColor: NSColor
         switch state {
@@ -333,7 +333,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
     private func configureNotifications() {
         let focus = UNNotificationAction(identifier: "FOCUS_SESSION", title: "Terminale Git", options: [])
-        let openFolder = UNNotificationAction(identifier: "OPEN_FOLDER", title: "Klasörü Göster", options: [])
+        let openFolder = UNNotificationAction(identifier: "OPEN_FOLDER", title: L("Reveal Folder"), options: [])
         let category = UNNotificationCategory(
             identifier: "TANGBELL_SESSION",
             actions: [focus, openFolder],
@@ -359,10 +359,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
                     UserDefaults.standard.set(true, forKey: "didShowNotificationPrimer")
                     NSApp.activate(ignoringOtherApps: true)
                     let alert = NSAlert()
-                    alert.messageText = "Bildirimlere izin ver?"
-                    alert.informativeText = "OpenCode veya Claude Code oturumu bittiğinde zil haber verecek. macOS bir kez izin soracak; izin vermezsen menü çubuğu durumu çalışmaya devam eder."
-                    alert.addButton(withTitle: "İzin Ver")
-                    alert.addButton(withTitle: "Şimdi Değil")
+                    alert.messageText = L("Allow notifications?")
+                    alert.informativeText = L("The bell will tell you when an OpenCode or Claude Code session finishes. macOS asks once; without permission the menu bar state keeps working.")
+                    alert.addButton(withTitle: L("Allow"))
+                    alert.addButton(withTitle: L("Not Now"))
                     if alert.runModal() == .alertFirstButtonReturn {
                         self.requestAuthorization()
                     }
@@ -380,7 +380,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             guard let self else { return }
             DispatchQueue.main.async {
                 self.notificationDenied = !granted
-                UserDefaults.standard.set(granted ? "açık" : "reddedildi", forKey: "lastNotificationStatus")
+                UserDefaults.standard.set(granted ? "allowed" : "denied", forKey: "lastNotificationStatus")
                 self.updateSettingsModel()
                 self.refreshMenu()
                 if granted {
@@ -395,11 +395,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     private func recordNotificationStatus(_ status: UNAuthorizationStatus) {
         let label: String
         switch status {
-        case .notDetermined: label = "izin sorulmadı"
-        case .denied: label = "reddedildi"
-        case .authorized: label = "açık"
-        case .provisional: label = "geçici"
-        @unknown default: label = "bilinmiyor"
+        // Stored diagnostic token, not UI text: kept in English so both writers agree.
+        case .notDetermined: label = "not asked yet"
+        case .denied: label = "denied"
+        case .authorized: label = "allowed"
+        case .provisional: label = "provisional"
+        @unknown default: label = "unknown"
         }
         UserDefaults.standard.set(label, forKey: "lastNotificationStatus")
         if status == .denied {
@@ -412,9 +413,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         UserDefaults.standard.set(true, forKey: "didShowNotificationDeniedAlert")
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = "Bildirimler kapalı"
-        alert.informativeText = "Tangbell oturum bitince haber veremiyor.\n\nSistem Ayarları → Bildirimler → Tangbell bölümünden bildirimlere izin ver."
-        alert.addButton(withTitle: "Ayarları Aç")
+        alert.messageText = L("Notifications are off")
+        alert.informativeText = L("Tangbell cannot notify you when a session ends.\n\nAllow notifications in System Settings → Notifications → Tangbell.")
+        alert.addButton(withTitle: L("Open Settings"))
         alert.addButton(withTitle: "Sonra")
         if alert.runModal() == .alertFirstButtonReturn {
             openNotificationSettings()
@@ -425,8 +426,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         guard !Preferences.didWelcome else { return }
         Preferences.didWelcome = true
         let content = UNMutableNotificationContent()
-        content.title = "Tangbell hazır"
-        content.body = "Menü çubuğundaki zil, OpenCode ve Claude Code oturumlarını gösterir."
+        content.title = L("Tangbell is ready")
+        content.body = L("The bell in the menu bar tracks OpenCode and Claude Code sessions.")
         content.sound = Preferences.soundEnabled ? .default : nil
         center.add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
     }
@@ -459,14 +460,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
     private func deliverTest() {
         let content = UNMutableNotificationContent()
-        content.title = "Tangbell çalışıyor"
-        content.body = "OpenCode yanıtı bu şekilde haber verir."
+        content.title = L("Tangbell is running")
+        content.body = L("This is how OpenCode reports a reply.")
         content.sound = settingsModel.soundEnabled ? .default : nil
         center.add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)) { [weak self] error in
             guard let error else { return }
             DispatchQueue.main.async {
                 self?.presentAlert(
-                    title: "Test bildirimi gönderilemedi",
+                    title: L("Could not send test notification"),
                     body: error.localizedDescription
                 )
             }
@@ -513,9 +514,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         let sameName = alert.title == nil || alert.title == alert.project
         let context = sameName ? alert.agent : "\(alert.project) · \(alert.agent)"
         switch alert.state {
-        case .done: return "\(context) · yanıtı kontrol edebilirsin"
-        case .wait: return "\(context) · izin isteği seni bekliyor"
-        case .error: return "\(context) · oturumda hata oluştu"
+        case .done: return String(format: L("%@ · you can review the reply"), context)
+        case .wait: return String(format: L("%@ · an approval request is waiting for you"), context)
+        case .error: return String(format: L("%@ · the session ended with an error"), context)
         case .busy: return context
         }
     }
@@ -563,8 +564,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
     private func showNotificationDeniedAlert() {
         presentAlert(
-            title: "Bildirim izni kapalı",
-            body: "Sistem Ayarları → Bildirimler → Tangbell bölümünden izin ver."
+            title: L("Notification permission is off"),
+            body: L("Allow notifications in System Settings → Notifications → Tangbell.")
         )
     }
 
@@ -580,78 +581,78 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         let status = Integrations.openCodeStatus()
         if case .conflict = status {
             presentAlert(
-                title: "Eklenti kurulamadı",
-                body: "\(Integrations.openCodePluginFile.path) konumunda başka bir dosya var. Tangbell bu dosyanın üzerine yazmaz."
+                title: L("Plugin could not be installed"),
+                body: String(format: L("Another file exists at %@. Tangbell will not overwrite it."), Integrations.openCodePluginFile.path)
             )
             return
         }
         guard confirm(
-            title: status == .outdated ? "OpenCode eklentisi güncellensin mi?" : "OpenCode eklentisi kurulsun mu?",
-            body: "Yalnızca şu dosya yazılır:\n\(Integrations.openCodePluginFile.path)\n\nVar olan OpenCode ayarlarına dokunulmaz.",
-            button: status == .outdated ? "Güncelle" : "Kur"
+            title: status == .outdated ? L("Update the OpenCode plugin?") : L("Install the OpenCode plugin?"),
+            body: String(format: L("Only this file is written:\n%@\n\nExisting OpenCode settings are left untouched."), Integrations.openCodePluginFile.path),
+            button: status == .outdated ? L("Update") : L("Install")
         ) else { return }
 
         do {
             try Integrations.installOpenCodePlugin()
-            settingsModel.message = "OpenCode eklentisi kuruldu. Açık OpenCode oturumları dosyayı otomatik yükler; görünmezse OpenCode'u yeniden başlat."
+            settingsModel.message = L("OpenCode plugin installed. Running OpenCode sessions load the file automatically; restart OpenCode if it does not appear.")
             settingsModel.refresh()
             updateSettingsModel()
             refreshMenu()
         } catch {
-            settingsModel.message = "OpenCode eklentisi kurulamadı: \(error.localizedDescription)"
-            presentAlert(title: "Eklenti kurulamadı", body: error.localizedDescription)
+            settingsModel.message = String(format: L("OpenCode plugin could not be installed: %@"), error.localizedDescription)
+            presentAlert(title: L("Plugin could not be installed"), body: error.localizedDescription)
         }
     }
 
     private func removeOpenCode() {
         guard confirm(
-            title: "OpenCode eklentisi kaldırılsın mı?",
-            body: "Eklenti dosyası silinmez, `index.js.removed-…` adıyla yedeklenir.",
-            button: "Kaldır"
+            title: L("Remove the OpenCode plugin?"),
+            body: L("The plugin file is not deleted; it is backed up as `index.js.removed-…`."),
+            button: L("Remove")
         ) else { return }
         do {
             try Integrations.removeOpenCodePlugin()
-            settingsModel.message = "OpenCode eklentisi kaldırıldı."
+            settingsModel.message = L("OpenCode plugin removed.")
             settingsModel.refresh()
             updateSettingsModel()
             refreshMenu()
         } catch {
-            settingsModel.message = "Eklenti kaldırılamadı: \(error.localizedDescription)"
+            settingsModel.message = String(format: L("Plugin could not be removed: %@"), error.localizedDescription)
         }
     }
 
     private func installClaudeHooks() {
         guard confirm(
-            title: "Claude Code hook'ları kurulsun mu?",
-            body: "~/.claude/settings.json içine dört HTTP hook eklenir. Dosya önce otomatik yedeklenir; diğer ayarlar korunur.",
-            button: "Kur"
+            title: L("Install the Claude Code hooks?"),
+            body: L("Four HTTP hooks are added to ~/.claude/settings.json. The file is backed up first; other settings are preserved."),
+            button: L("Install")
         ) else { return }
         do {
             try Integrations.installClaudeHooks()
-            settingsModel.message = "Claude Code hook'ları kuruldu. Claude Code'u yeniden başlat."
+            settingsModel.message = L("Claude Code hooks installed. Restart Claude Code.")
             settingsModel.refresh()
             updateSettingsModel()
             refreshMenu()
         } catch {
-            settingsModel.message = "Claude Code hook'ları kurulamadı: \(error.localizedDescription)"
-            presentAlert(title: "Hook'lar kurulamadı", body: error.localizedDescription)
+            settingsModel.message = String(format: L("Claude Code hooks could not be installed: %@"), error.localizedDescription)
+            presentAlert(title: L("Hooks could not be installed"), body: error.localizedDescription)
         }
     }
 
     private func removeClaudeHooks() {
         guard confirm(
-            title: "Claude Code hook'ları kaldırılsın mı?",
-            body: "Yalnızca Tangbell'in eklediği hook'lar çıkarılır. settings.json önce yedeklenir.",
-            button: "Kaldır"
+            title: L("Remove the Claude Code hooks?"),
+            body: L("Only the hooks Tangbell added are removed. settings.json is backed up first."),
+            button: L("Remove")
         ) else { return }
         do {
             try Integrations.removeClaudeHooks()
-            settingsModel.message = "Claude Code hook'ları kaldırıldı."
+            settingsModel.message = L("Claude Code hooks removed.")
             settingsModel.refresh()
             updateSettingsModel()
             refreshMenu()
         } catch {
-            settingsModel.message = "Hook'lar kaldırılamadı: \(error.localizedDescription)"
+            settingsModel.message = String(format: L("Hooks could not be removed: %@"), error.localizedDescription)
         }
     }
 
@@ -663,7 +664,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         alert.messageText = title
         alert.informativeText = body
         alert.addButton(withTitle: button)
-        alert.addButton(withTitle: "Vazgeç")
+        alert.addButton(withTitle: L("Cancel"))
         return alert.runModal() == .alertFirstButtonReturn
     }
 

@@ -5,10 +5,10 @@ enum JobState: String, Codable, CaseIterable {
 
     var label: String {
         switch self {
-        case .busy: return "Çalışıyor"
-        case .wait: return "Onay bekliyor"
-        case .error: return "Hata"
-        case .done: return "Yanıt hazır"
+        case .busy: return L("Running")
+        case .wait: return L("Waiting for approval")
+        case .error: return L("Error")
+        case .done: return L("Reply ready")
         }
     }
 
@@ -186,7 +186,7 @@ final class StatusStore {
 
         let job = Job(
             id: parsed.key,
-            project: clean(parsed.project, fallback: "Proje"),
+            project: clean(parsed.project, fallback: L("Project")),
             title: title,
             agent: parsed.agent,
             state: state,
@@ -249,14 +249,14 @@ final class StatusStore {
             return Parsed(
                 key: key,
                 project: "Test",
-                title: "Test bildirimi",
+                title: L("Test notification"),
                 agent: "Tangbell",
                 state: state,
                 path: nil
             )
         }
         guard JobState(rawValue: state) != nil || state == "closed" else { return nil }
-        let project = (object["project"] as? String) ?? "Proje"
+        let project = (object["project"] as? String) ?? L("Project")
         let title = object["title"] as? String
         let agent = (object["agent"] as? String) ?? "OpenCode"
         let path = object["path"] as? String

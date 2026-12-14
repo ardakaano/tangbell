@@ -10,11 +10,11 @@ enum IntegrationStatus: Equatable {
 
     var title: String {
         switch self {
-        case .installed: return "Kurulu ve güncel"
-        case .outdated: return "Güncelleme var"
-        case .partial: return "Kısmen kurulu"
-        case .missing: return "Kurulu değil"
-        case .conflict: return "Başka bir dosya var"
+        case .installed: return L("Installed and up to date")
+        case .outdated: return L("Update available")
+        case .partial: return L("Partially installed")
+        case .missing: return L("Not installed")
+        case .conflict: return L("Another file exists")
         case .error(let message): return "Hata: \(message)"
         }
     }
@@ -64,13 +64,13 @@ enum Integrations {
 
     static func openCodeStatus() -> IntegrationStatus {
         guard let bundledPlugin, let data = try? Data(contentsOf: bundledPlugin) else {
-            return .error("eklenti kaynağı uygulamada bulunamadı")
+            return .error(L("plugin source not found in the app"))
         }
         guard fileManager.fileExists(atPath: openCodePluginFile.path) else {
             return .missing
         }
         guard let existing = try? Data(contentsOf: openCodePluginFile) else {
-            return .error("eklenti okunamadı")
+            return .error(L("could not read the plugin"))
         }
         if existing == data { return .installed }
         let text = String(data: existing, encoding: .utf8) ?? ""
@@ -80,14 +80,14 @@ enum Integrations {
 
     static func installOpenCodePlugin() throws {
         guard let bundledPlugin, let data = try? Data(contentsOf: bundledPlugin) else {
-            throw IntegrationError(message: "Eklenti kaynağı uygulama paketinde bulunamadı.")
+            throw IntegrationError(message: L("Plugin source not found in the app bundle."))
         }
         try fileManager.createDirectory(at: openCodePluginDirectory, withIntermediateDirectories: true)
 
         if fileManager.fileExists(atPath: openCodePluginFile.path),
            let existing = try? String(contentsOf: openCodePluginFile, encoding: .utf8),
            !existing.contains(pluginMarker) {
-            throw IntegrationError(message: "\(openCodePluginFile.path) konumunda Tangbell'e ait olmayan bir dosya var. Üzerine yazılmadı.")
+            throw IntegrationError(message: String(format: L("%@ exists and is not owned by Tangbell. It was not overwritten."), openCodePluginFile.path))
         }
 
         try data.write(to: openCodePluginFile, options: .atomic)
@@ -113,7 +113,7 @@ enum Integrations {
     static func claudeStatus() -> IntegrationStatus {
         guard fileManager.fileExists(atPath: claudeSettingsFile.path) else { return .missing }
         guard let object = readClaudeSettings() else {
-            return .error("settings.json okunamadı")
+            return .error(L("could not read settings.json"))
         }
         let events = ["UserPromptSubmit", "PermissionRequest", "Stop", "StopFailure"]
         let present = events.filter { event in eventHasOurHook(object, event: event) }.count
@@ -131,7 +131,7 @@ enum Integrations {
         if fileManager.fileExists(atPath: claudeSettingsFile.path) {
             backupClaudeSettings()
             guard let existing = readClaudeSettings() else {
-                throw IntegrationError(message: "~/.claude/settings.json geçerli JSON değil. Dosya değiştirilmedi.")
+                throw IntegrationError(message: L("~/.claude/settings.json is not valid JSON. The file was not changed."))
             }
             object = existing
         }
@@ -155,7 +155,7 @@ enum Integrations {
     static func removeClaudeHooks() throws {
         guard fileManager.fileExists(atPath: claudeSettingsFile.path) else { return }
         guard var object = readClaudeSettings() else {
-            throw IntegrationError(message: "~/.claude/settings.json geçerli JSON değil. Dosya değiştirilmedi.")
+            throw IntegrationError(message: L("~/.claude/settings.json is not valid JSON. The file was not changed."))
         }
         backupClaudeSettings()
         var hooks = object["hooks"] as? [String: Any] ?? [:]

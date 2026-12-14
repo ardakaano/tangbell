@@ -1,0 +1,4 @@
+/* Tangbell - Turkce Info.plist metinleri (macOS izin pencereleri). */
+"CFBundleDisplayName" = "Tangbell";
+"NSHumanReadableCopyright" = "Tangbell · yerel menü çubuğu yardımcısı";
+"NSAppleEventsUsageDescription" = "Bildirime tıkladığında ilgili terminal sekmesini öne getirmek için terminal uygulamasına erişir.";

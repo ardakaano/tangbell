@@ -20,6 +20,12 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
 cp "$ROOT/Resources/tangbell-plugin.js" "$APP/Contents/Resources/tangbell-plugin.js"
 
+# Localized resources: every Resources/<lang>.lproj goes into the bundle.
+for LPROJ in "$ROOT"/Resources/*.lproj; do
+  [ -d "$LPROJ" ] || continue
+  cp -R "$LPROJ" "$APP/Contents/Resources/"
+done
+
 ICONSET="$BUILD/AppIcon.iconset"
 rm -rf "$ICONSET"
 mkdir -p "$ICONSET"

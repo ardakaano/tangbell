@@ -39,10 +39,26 @@ To exercise terminal focus without clicking the UI:
 - [ ] I tested the affected menu, notification, or settings flow on macOS 13+.
 - [ ] I did not commit `build/`, `original/`, DMG/ZIP files, credentials, or
       personal machine paths.
-- [ ] User-facing text is in Turkish unless the change is intentionally
-      bilingual.
+- [ ] User-facing text goes through `L("English string")` and has a Turkish
+      entry in `Resources/tr.lproj/Localizable.strings`.
 - [ ] The change respects local-only behavior: no outbound network calls and no
       prompt/code content sent to the bridge.
+
+## Localization
+
+Code carries English text; other languages live in `Resources/<lang>.lproj`.
+
+```swift
+Text(L("Local bridge is running"))                     // plain string
+parts.append(String(format: L("%d running"), count))   // format string, %d / %@
+```
+
+- English needs no entry: the key is its own value.
+- Add a language by adding `Resources/<lang>.lproj/Localizable.strings` (and
+  `InfoPlist.strings` for permission prompts) and listing the code in
+  `CFBundleLocalizations` in `Resources/Info.plist`.
+- Never hardcode a second language at the call site.
+- `plutil -lint` must pass on every `.strings` and plist file.
 
 ## Style
 

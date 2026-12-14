@@ -18,10 +18,10 @@ final class BridgeServer {
 
         var summary: String {
             switch self {
-            case .stopped: return "Köprü durdu"
-            case .starting: return "Köprü başlatılıyor…"
+            case .stopped: return L("Bridge stopped")
+            case .starting: return L("Bridge starting…")
             case .running: return "127.0.0.1:8779 dinleniyor"
-            case .failed(let message): return "Köprü kurulamadı: \(message)"
+            case .failed(let message): return String(format: L("Bridge could not start: %@"), message)
             }
         }
     }
@@ -98,11 +98,11 @@ final class BridgeServer {
         if let networkError = error as? NWError,
            case .posix(let code) = networkError,
            code == .EADDRINUSE {
-            return "8779 portu kullanımda"
+            return L("Port 8779 is in use")
         }
         let nsError = error as NSError
         if nsError.domain == NSPOSIXErrorDomain && nsError.code == Int(EADDRINUSE) {
-            return "8779 portu kullanımda"
+            return L("Port 8779 is in use")
         }
         return nsError.localizedDescription
     }
@@ -147,7 +147,7 @@ private final class HTTPConnection {
         }
         connection.start(queue: queue)
         let work = DispatchWorkItem { [weak self] in
-            self?.respond(status: "408 Request Timeout", error: "istek zaman aşımına uğradı")
+            self?.respond(status: "408 Request Timeout", error: "request timed out")
         }
         timeout = work
         queue.asyncAfter(deadline: .now() + 3, execute: work)
@@ -159,13 +159,13 @@ private final class HTTPConnection {
             guard let self, !self.finished else { return }
             if let data, !data.isEmpty { self.buffer.append(data) }
             if self.buffer.count > 600 * 1024 {
-                self.respond(status: "413 Payload Too Large", error: "istek çok büyük")
+                self.respond(status: "413 Payload Too Large", error: "request body too large")
                 return
             }
             if self.head == nil {
                 guard let head = self.parseHead() else {
                     if isComplete || error != nil {
-                        self.respond(status: "400 Bad Request", error: "geçersiz istek")
+                        self.respond(status: "400 Bad Request", error: "invalid request")
                     } else {
                         self.receive()
                     }
@@ -199,13 +199,13 @@ private final class HTTPConnection {
             handlePost(head, body: Data(body))
             return
         }
-        respond(status: "405 Method Not Allowed", error: "yalnızca GET ve POST desteklenir")
+        respond(status: "405 Method Not Allowed", error: "only GET and POST are supported")
     }
 
     private func parseHead() -> RequestHead? {
         guard let range = buffer.range(of: Data("\r\n\r\n".utf8)) else { return nil }
         guard let text = String(data: buffer[buffer.startIndex..<range.lowerBound], encoding: .utf8) else {
-            respond(status: "400 Bad Request", error: "başlıklar okunamadı")
+            respond(status: "400 Bad Request", error: "could not read headers")
             return nil
         }
         let lines = text.components(separatedBy: "\r\n")
@@ -234,7 +234,7 @@ private final class HTTPConnection {
     private func handleGet(_ head: RequestHead) {
         guard validate(head) else { return }
         guard head.path == "/state" else {
-            respond(status: "404 Not Found", error: "bilinmeyen yol")
+            respond(status: "404 Not Found", error: "unknown path")
             return
         }
         sendJSON(status: "200 OK", body: store.snapshotData())
@@ -243,21 +243,21 @@ private final class HTTPConnection {
     private func handlePost(_ head: RequestHead, body: Data) {
         guard validate(head) else { return }
         guard head.path == "/status" else {
-            respond(status: "404 Not Found", error: "bilinmeyen yol")
+            respond(status: "404 Not Found", error: "unknown path")
             return
         }
         let contentType = (head.headers["content-type"] ?? "").split(separator: ";").first?
             .trimmingCharacters(in: .whitespaces).lowercased()
         guard contentType == "application/json" else {
-            respond(status: "415 Unsupported Media Type", error: "Content-Type application/json olmalı")
+            respond(status: "415 Unsupported Media Type", error: "Content-Type must be application/json")
             return
         }
         guard head.contentLength > 0, head.contentLength <= 524_288 else {
-            respond(status: "400 Bad Request", error: "gövde boyutu geçersiz")
+            respond(status: "400 Bad Request", error: "invalid body size")
             return
         }
         guard store.ingest(data: body) else {
-            respond(status: "400 Bad Request", error: "durum verisi geçersiz")
+            respond(status: "400 Bad Request", error: "invalid status payload")
             return
         }
         sendJSON(status: "200 OK", body: Data("{}".utf8))
@@ -265,11 +265,11 @@ private final class HTTPConnection {
 
     private func validate(_ head: RequestHead) -> Bool {
         guard head.headers["host"] == BridgeServer.host else {
-            respond(status: "403 Forbidden", error: "host doğrulanamadı")
+            respond(status: "403 Forbidden", error: "host could not be verified")
             return false
         }
         if let origin = head.headers["origin"], !origin.isEmpty {
-            respond(status: "403 Forbidden", error: "tarayıcı isteği reddedildi")
+            respond(status: "403 Forbidden", error: "browser request rejected")
             return false
         }
         return true
